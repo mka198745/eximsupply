@@ -123,6 +123,7 @@ export function persistPreference(key: string, value: string): Promise<void> {
   return next;
 }
 export function startDatabaseSync(){
+  if(typeof window==='undefined')return()=>{};
   const interval=window.setInterval(()=>{void refreshDatabaseState().catch(()=>{});},10000);
   window.addEventListener('focus',()=>{void refreshDatabaseState().catch(()=>{});});
   window.addEventListener('beforeunload',event=>{if(pending.size||inFlight){event.preventDefault();event.returnValue='';}});

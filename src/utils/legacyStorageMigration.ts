@@ -5,6 +5,7 @@ import { databaseState, flushDatabaseState } from './databaseState';
 // Never used as a live data source or fallback.
 const allowed = new Set(['wxm_header','wxm_footer','wxm_themes','wxm_active_theme_id','wxm_pages','wxm_media','wxm_forms','wxm_submissions','wxm_logs','wxm_analytics','wxm_blog_posts','wxm_blog_categories','wxm_blog_tags','wxm_blog_comments','wxm_blog_enabled','wxm_icon_library','wxm_wp_themes','wxm_wp_theme_files','wxm_wp_plugins','wxm_performance_history_v1','eximera_lang','eximera_theme']);
 export async function migrateLegacyBrowserData() {
+  if(typeof window==='undefined')return 0;
   const source = window.localStorage;
   const imported:string[]=[];
   for(const key of allowed){
