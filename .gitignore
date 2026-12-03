@@ -15,3 +15,7 @@ coverage/
 *.db-*
 data/backups/
 tsconfig.tsbuildinfo
+
+# Hosting prebuilt package
+dist-hosting/
+eximsupply-hosting-prebuilt.zip

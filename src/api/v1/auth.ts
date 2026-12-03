@@ -37,7 +37,7 @@ export async function extractAuthSessionMiddleware(req: Request, res: Response, 
 /**
  * Role-Based Access Control (RBAC) Guard
  */
-export async function requireRole(allowedRoles: UserRole[]) {
+export function requireRole(allowedRoles: UserRole[]) {
   return (req: Request, res: Response, next: NextFunction) => {
     const userRole = req.user?.role || 'public';
     
