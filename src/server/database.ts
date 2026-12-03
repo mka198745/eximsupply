@@ -1,3 +1,14 @@
+/**
+ * EXIMERA — Veritabanı Engine Abstraction
+ *
+ * SQLite (node:sqlite) veya MySQL (mysql2) arasında env değişkeni ile seçim:
+ *   DB_ENGINE=sqlite  → SQLITE_PATH ile SQLite
+ *   DB_ENGINE=mysql   → MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE
+ *
+ * Tüm metotlar sync (SQLite) ve async (MySQL) olarak iki yüzey sunur.
+ * SQLiteStore sync, MySQLStore async — consumer'lar await ile çağrır.
+ */
+
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -20,6 +31,12 @@ export function hashPassword(password: string): string {
   return `${salt}:${hash}`;
 }
 
+export function tokenHash(token: string) { return createHash('sha256').update(token).digest('hex'); }
+
+// ════════════════════════════════════════════════════════════════════
+// SQLite Store (sync — node:sqlite)
+// ════════════════════════════════════════════════════════════════════
+
 export class SQLiteStore {
   db: DatabaseSync;
   constructor(public filename: string) {
@@ -34,10 +51,10 @@ export class SQLiteStore {
       CREATE INDEX IF NOT EXISTS records_collection ON records(collection,owner,created_at);
       INSERT OR IGNORE INTO schema_migrations VALUES(1,datetime('now'));
 
-      -- FAZ 1: Buyer Portal — companies & company-scoped users
+      -- FAZ 1: Buyer Portal
       CREATE TABLE IF NOT EXISTS companies(id TEXT PRIMARY KEY, name TEXT NOT NULL, tax_id TEXT, country TEXT, currency TEXT NOT NULL DEFAULT 'USD', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT);
 
-      -- FAZ 2: Quotation & order management
+      -- FAZ 2
       CREATE TABLE IF NOT EXISTS quotation_requests(id TEXT PRIMARY KEY, company_id TEXT NOT NULL REFERENCES companies(id), product_name TEXT NOT NULL, category TEXT, specifications TEXT, quantity REAL NOT NULL, unit TEXT NOT NULL, target_price REAL, origin_preference TEXT, delivery_country TEXT, delivery_point TEXT, incoterms TEXT, delivery_time TEXT, packaging TEXT, quality_requirements TEXT, notes TEXT, status TEXT NOT NULL DEFAULT 'new', created_by TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT);
       CREATE INDEX IF NOT EXISTS req_company ON quotation_requests(company_id,created_at);
       CREATE TABLE IF NOT EXISTS quotations(id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES quotation_requests(id), company_id TEXT NOT NULL REFERENCES companies(id), quote_number TEXT NOT NULL, quote_date TEXT NOT NULL, valid_until TEXT, product_name TEXT NOT NULL, quantity REAL NOT NULL, unit_price REAL NOT NULL, total_price REAL NOT NULL, currency TEXT NOT NULL, incoterms TEXT, payment_terms TEXT, delivery_time TEXT, technical_terms TEXT, notes TEXT, status TEXT NOT NULL DEFAULT 'sent', created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
@@ -49,7 +66,7 @@ export class SQLiteStore {
       CREATE INDEX IF NOT EXISTS hist_order ON order_status_history(order_id,created_at);
       INSERT OR IGNORE INTO schema_migrations VALUES(2,datetime('now'));
 
-      -- FAZ 3: Sipariş operasyonları & takibi (üretim, sevkiyat, teslimat, belgeler, bildirimler)
+      -- FAZ 3
       CREATE TABLE IF NOT EXISTS order_operations(id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), company_id TEXT NOT NULL REFERENCES companies(id), stage TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', planned_date TEXT, actual_date TEXT, carrier TEXT, tracking_number TEXT, location TEXT, note TEXT, created_by TEXT, updated_by TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS op_order ON order_operations(order_id,created_at);
       CREATE INDEX IF NOT EXISTS op_company ON order_operations(company_id,created_at);
@@ -66,10 +83,20 @@ export class SQLiteStore {
     const cols = this.db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
     if (!cols.some(c => c.name === column)) this.db.exec(`ALTER TABLE ${table} ADD COLUMN ${ddl}`);
   }
-  transaction<T>(fn: () => T): T {
+  transaction<T>(fn: () => T | Promise<T>): T | Promise<T> {
     this.db.exec('BEGIN IMMEDIATE');
-    try { const result = fn(); this.db.exec('COMMIT'); return result; }
-    catch (error) { this.db.exec('ROLLBACK'); throw error; }
+    try {
+      const result = fn();
+      if (result instanceof Promise) {
+        return result.then((r: T) => { this.db.exec('COMMIT'); return r; })
+          .catch((error: any) => { this.db.exec('ROLLBACK'); throw error; });
+      }
+      this.db.exec('COMMIT');
+      return result;
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
+    }
   }
   get(key: string, scope = 'global'): StateRow | undefined {
     return this.db.prepare('SELECT key,value,revision FROM app_state WHERE scope=? AND key=?').get(scope,key) as StateRow | undefined;
@@ -84,7 +111,6 @@ export class SQLiteStore {
     return this.transaction(() => changes.map(c => {
       const previous = this.get(c.key,c.scope);
       if ((previous?.revision ?? 0) !== c.revision) throw new ConflictError(`Başka bir oturum bu veriyi değiştirdi: ${c.key}`);
-      // A tombstone preserves revisions, preventing ABA conflicts after deletion.
       return this.put(c.key, c.value ?? 'null', c.scope);
     }));
   }
@@ -98,7 +124,6 @@ export class SQLiteStore {
       wxm_blog_tags: DEFAULT_BLOG_TAGS, wxm_blog_comments: [], wxm_blog_enabled: true, wxm_performance_history_v1: []
     };
     const legacyPath = path.join(process.cwd(),'data/blog_store.json');
-    // Import existing server data only on first database creation. Never overwrite an empty edited list.
     if (!this.get('wxm_blog_posts') && existsSync(legacyPath)) {
       const legacy = JSON.parse(readFileSync(legacyPath,'utf8'));
       for (const key of ['posts','categories','tags','comments']) if (Array.isArray(legacy[key])) defaults[`wxm_blog_${key}`] = legacy[key];
@@ -124,7 +149,7 @@ export class SQLiteStore {
     return rows.map(r => JSON.parse(r.payload as string));
   }
   createAdmin(username: string, password: string) {
-    if (!/^[a-zA-Z0-9_@.\-]{3,100}$/.test(username) || password.length < 12) throw new Error('Kullanıcı adı en az 3, parola en az 12 karakter olmalı.');
+    if (!/^[a-zA-Z0-9_@.\\-]{3,100}$/.test(username) || password.length < 12) throw new Error('Kullanıcı adı en az 3, parola en az 12 karakter olmalı.');
     const salt = randomBytes(16).toString('hex');
     const hash = scryptSync(password,salt,64).toString('hex');
     this.db.prepare('INSERT INTO users(id,username,password_hash,role,created_at,company_id,active) VALUES(?,?,?,?,?,NULL,1)').run(randomUUID(),username,`${salt}:${hash}`,'admin',new Date().toISOString());
@@ -182,13 +207,64 @@ export class SQLiteStore {
       records: this.db.prepare('SELECT collection,COUNT(*) count FROM records GROUP BY collection').all() };
   }
 }
-export function tokenHash(token: string) { return createHash('sha256').update(token).digest('hex'); }
-let instance: SQLiteStore | undefined;
-export function getStore() {
+
+// ════════════════════════════════════════════════════════════════════
+// Engine Factory
+// ════════════════════════════════════════════════════════════════════
+
+export type DBStore = SQLiteStore | import('./mysqlStore').MySQLStore;
+
+let instance: DBStore | undefined;
+let instanceReady: Promise<void> | undefined;
+
+function isMySQL(): boolean {
+  return process.env.DB_ENGINE === 'mysql' || process.env.MYSQL_HOST !== undefined;
+}
+
+export function getStore(): DBStore {
   if (!instance) {
+    if (isMySQL()) {
+      throw new Error('MySQL store async init gerektirir. Önce await initStore() çağrın.');
+    }
     instance = new SQLiteStore(process.env.SQLITE_PATH || path.join(process.cwd(),'data/eximera.sqlite'));
     instance.seed();
-    if (process.env.WXM_ADMIN_USERNAME && process.env.WXM_ADMIN_PASSWORD && !instance.db.prepare('SELECT id FROM users LIMIT 1').get()) instance.createAdmin(process.env.WXM_ADMIN_USERNAME,process.env.WXM_ADMIN_PASSWORD);
+    if (process.env.WXM_ADMIN_USERNAME && process.env.WXM_ADMIN_PASSWORD && !instance.db.prepare('SELECT id FROM users LIMIT 1').get()) instance.createAdmin(process.env.WXM_ADMIN_USERNAME, process.env.WXM_ADMIN_PASSWORD);
   }
   return instance;
+}
+
+/** MySQL için async initialization — server.ts boot aşamasında çağrılır. */
+export async function initStore(): Promise<DBStore> {
+  if (instanceReady) return instance!;
+  if (!instance) {
+    if (isMySQL()) {
+      const { MySQLStore } = await import('./mysqlStore');
+      const store = new MySQLStore({
+        host: process.env.MYSQL_HOST || 'localhost',
+        port: parseInt(process.env.MYSQL_PORT || '3306', 10),
+        user: process.env.MYSQL_USER || 'root',
+        password: process.env.MYSQL_PASSWORD || '',
+        database: process.env.MYSQL_DATABASE || 'eximera',
+      });
+      await store.init();
+      await store.seed();
+      if (process.env.WXM_ADMIN_USERNAME && process.env.WXM_ADMIN_PASSWORD) {
+        const [rows] = await store.query('SELECT id FROM users LIMIT 1');
+        if (!rows || rows.length === 0) await store.createAdmin(process.env.WXM_ADMIN_USERNAME, process.env.WXM_ADMIN_PASSWORD);
+      }
+      instance = store;
+    } else {
+      instance = new SQLiteStore(process.env.SQLITE_PATH || path.join(process.cwd(),'data/eximera.sqlite'));
+      instance.seed();
+      if (process.env.WXM_ADMIN_USERNAME && process.env.WXM_ADMIN_PASSWORD && !instance.db.prepare('SELECT id FROM users LIMIT 1').get()) instance.createAdmin(process.env.WXM_ADMIN_USERNAME, process.env.WXM_ADMIN_PASSWORD);
+    }
+  }
+  instanceReady = Promise.resolve();
+  return instance;
+}
+
+/** MySQL async'te — consumer'lar bu seçeneği kullanır. */
+export async function getStoreAsync(): Promise<DBStore> {
+  if (instance) return instance;
+  return initStore();
 }

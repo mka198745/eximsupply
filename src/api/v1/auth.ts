@@ -1,4 +1,4 @@
-import { getStore } from '../../server/database';
+import { getStore, getStoreAsync } from '../../server/database';
 import { cookie } from '../../server/storageRouter';
 import { Request, Response, NextFunction } from 'express';
 
@@ -25,8 +25,10 @@ declare global {
 /**
  * Layer 2: HttpOnly Session Token Cookie Extractor
  */
-export function extractAuthSessionMiddleware(req: Request, res: Response, next: NextFunction) {
-  const user=getStore().session(cookie(req,'wxm_session'));
+export async function extractAuthSessionMiddleware(req: Request, res: Response, next: NextFunction) {
+  const store=await getStoreAsync();
+  const sessionUser=await store.session(cookie(req,'wxm_session'));
+  const user=sessionUser;
   req.user=user ? {id:user.id,email:user.username,role:user.role as UserRole,mfaVerified:false,ipAddress:req.ip||''} : {id:'guest',email:'',role:'public',mfaVerified:false,ipAddress:req.ip||''};
 
   next();
@@ -35,7 +37,7 @@ export function extractAuthSessionMiddleware(req: Request, res: Response, next: 
 /**
  * Role-Based Access Control (RBAC) Guard
  */
-export function requireRole(allowedRoles: UserRole[]) {
+export async function requireRole(allowedRoles: UserRole[]) {
   return (req: Request, res: Response, next: NextFunction) => {
     const userRole = req.user?.role || 'public';
     

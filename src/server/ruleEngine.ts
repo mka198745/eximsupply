@@ -10,7 +10,7 @@
  */
 
 import { randomUUID } from 'node:crypto';
-import { getStore } from './database';
+import { getStore, getStoreAsync } from './database';
 
 // ---------------------------------------------------------------------------
 // Bilgi havuzu (SQLite)
@@ -191,17 +191,17 @@ const DEFAULT_KNOWLEDGE: KnowledgeEntry[] = [
 ];
 
 /** Bilgi havuzu seed\'lenir; mevcut kayıtlar korunur. */
-export function seedKnowledgeBase(): void {
-  const db = getStore();
-  const existing = new Set(db.records<KnowledgeEntry>('ai:knowledge').map((e) => e.intent));
+export async function seedKnowledgeBase(): Promise<void> {
+  const db = await getStoreAsync();
+  const existing = new Set((await db.records<KnowledgeEntry>('ai:knowledge')).map((e) => e.intent));
   for (const entry of DEFAULT_KNOWLEDGE) {
-    if (!existing.has(entry.intent)) db.addRecord('ai:knowledge', entry);
+    if (!existing.has(entry.intent)) await db.addRecord('ai:knowledge', entry);
   }
 }
 
-export function getKnowledgeBase(): KnowledgeEntry[] {
-  const db = getStore();
-  const stored = db.records<KnowledgeEntry>('ai:knowledge');
+export async function getKnowledgeBase(): Promise<KnowledgeEntry[]> {
+  const db = await getStoreAsync();
+  const stored = await db.records<KnowledgeEntry>('ai:knowledge');
   return stored.length ? stored : DEFAULT_KNOWLEDGE;
 }
 
@@ -220,10 +220,10 @@ function scoreEntry(text: string, entry: KnowledgeEntry): number {
   return score * (entry.priority / 10);
 }
 
-export function matchKnowledge(text: string): { entry: KnowledgeEntry; score: number } | null {
+export async function matchKnowledge(text: string): Promise<{ entry: KnowledgeEntry; score: number } | null> {
   let best: KnowledgeEntry | null = null;
   let bestScore = 0;
-  for (const entry of getKnowledgeBase()) {
+  for (const entry of await getKnowledgeBase()) {
     const s = scoreEntry(text, entry);
     if (s > bestScore) { bestScore = s; best = entry; }
   }
@@ -1126,16 +1126,16 @@ export function applySecurityFix(
 export const FALLBACK_REPLY =
   'Bu soru için bilgi havuzundan eşleşen bir kural bulunamadı. Sistem LLM\'den bağımsız, kural tabanlı çalışır; ödeme onayı, sipariş onayı veya resmi belge düzenleme yetkisi yoktur. Bilgi havuzu katmanlarına katkıda bulunmak veya sorunun netleşmesi için daha özel bir ifade kullanabilirsiniz.';
 
-export function chatReply(messages: { role: string; content: string }[]): string {
+export async function chatReply(messages: { role: string; content: string }[]): Promise<string> {
   const lastUser = [...messages].reverse().find((m) => m.role === 'user');
   if (!lastUser) return FALLBACK_REPLY;
-  const match = matchKnowledge(lastUser.content);
+  const match = await matchKnowledge(lastUser.content);
   if (match) return match.entry.answer;
   return FALLBACK_REPLY;
 }
 
-export function knowledgeStats() {
-  const entries = getKnowledgeBase();
+export async function knowledgeStats() {
+  const entries = await getKnowledgeBase();
   return {
     entries: entries.length,
     categories: [...new Set(entries.map((e) => e.category))],

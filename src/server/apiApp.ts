@@ -12,7 +12,7 @@ import express, { type Express, type Request, type Response, type NextFunction }
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "node:crypto";
-import { getStore } from "./database";
+import { getStore, getStoreAsync } from "./database";
 import { storageRouter, requireAdmin, adminSession, cookie } from "./storageRouter";
 import { portalRouter } from "./portalRouter";
 import { apiV1Router } from "../api/v1/router";
@@ -70,7 +70,7 @@ export function createApiApp(): Express {
     return result;
   }
 
-  app.get("/api/workspace-files", requireAdmin, (req: Request, res: Response) => {
+  app.get("/api/workspace-files", requireAdmin, async (req: Request, res: Response) => {
     try {
       const themeDir = path.join(process.cwd(), "eximera-nexus");
       const pluginsDir = path.join(process.cwd(), "plugins");
@@ -80,7 +80,7 @@ export function createApiApp(): Express {
     }
   });
 
-  app.post("/api/save-file", requireAdmin, (req: Request, res: Response) => {
+  app.post("/api/save-file", requireAdmin, async (req: Request, res: Response) => {
     try {
       const { filepath, fileType, content } = req.body;
       if (!filepath || content === undefined) { res.status(400).json({ error: "filepath and content are required." }); return; }
@@ -96,24 +96,24 @@ export function createApiApp(): Express {
   });
 
   // ── Blog store yardımcı ───────────────────────────────────────────
-  function readBlogStore(): { posts: any[]; categories: any[]; tags: any[]; comments: any[] } {
-    const db = getStore();
+  async function readBlogStore(): Promise<{ posts: any[]; categories: any[]; tags: any[]; comments: any[] }> {
+    const db = await getStoreAsync();
     return {
-      posts: db.json("wxm_blog_posts", []),
-      categories: db.json("wxm_blog_categories", []),
-      tags: db.json("wxm_blog_tags", []),
-      comments: db.json("wxm_blog_comments", []),
+      posts: await db.json("wxm_blog_posts", []),
+      categories: await db.json("wxm_blog_categories", []),
+      tags: await db.json("wxm_blog_tags", []),
+      comments: await db.json("wxm_blog_comments", []),
     };
   }
-  function writeBlogStore(store: { posts: any[]; categories: any[]; tags: any[]; comments: any[] }) {
-    const db = getStore();
-    db.transaction(() => {
+  async function writeBlogStore(store: { posts: any[]; categories: any[]; tags: any[]; comments: any[] }) {
+    const db = await getStoreAsync();
+    await db.transaction(async () => {
       for (const [key, value] of Object.entries(store)) db.put("wxm_blog_" + key, JSON.stringify(value));
     });
   }
 
   // ── PHP Blog REST uyumluluk adresi (tam CRUD) ───────────────────
-  app.all("/php/api.php", (req: Request, res: Response) => {
+  app.all("/php/api.php", async (req: Request, res: Response) => {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     const action = (req.query.action || req.body?.action || "get_posts") as string;
     const administrator = adminSession(req);
@@ -122,7 +122,7 @@ export function createApiApp(): Express {
       if (!administrator) { res.status(401).json({ error: "Yönetici oturumu gerekli." }); return; }
       if (req.method !== "POST" || req.headers['x-wxm-request'] !== '1') { res.status(403).json({ error: "Yazma isteği doğrulanamadı." }); return; }
     }
-    const store = readBlogStore();
+    const store = await readBlogStore();
     if (!administrator) {
       store.posts = store.posts.filter((p: any) => p.status === 'published');
       store.comments = store.comments.filter((c: any) => c.status === 'approved').map(({ authorEmail, ...c }: any) => c);
@@ -209,7 +209,7 @@ export function createApiApp(): Express {
       const updatedPost = { ...postData, id: postId, title: postData.title, slug: postData.slug || postData.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), updatedAt: new Date().toISOString().split("T")[0] };
       if (existingIndex >= 0) store.posts[existingIndex] = { ...store.posts[existingIndex], ...updatedPost };
       else store.posts.unshift(updatedPost);
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Yazı başarıyla kaydedildi.", data: updatedPost });
     }
 
@@ -220,7 +220,7 @@ export function createApiApp(): Express {
       if (!postId) return res.status(400).json({ success: false, message: "Yazı ID belirtilmedi." });
       if (permanent) store.posts = store.posts.filter((p: any) => p.id !== postId && String(p.id) !== String(postId));
       else store.posts = store.posts.map((p: any) => p.id === postId || String(p.id) === String(postId) ? { ...p, status: "trash" } : p);
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: permanent ? "Yazı kalıcı olarak silindi." : "Yazı çöpe taşındı." });
     }
 
@@ -232,7 +232,7 @@ export function createApiApp(): Express {
       const idx = store.categories.findIndex((c: any) => c.id === catId || c.slug === catData.slug);
       const newCat = { id: catId, name: catData.name, slug: catData.slug || catData.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), description: catData.description || "", color: catData.color || "bg-blue-500/10 text-blue-400 border-blue-500/20", icon: catData.icon || "📁", postCount: Number(catData.postCount) || 0 };
       if (idx >= 0) store.categories[idx] = newCat; else store.categories.push(newCat);
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Kategori kaydedildi.", data: newCat });
     }
 
@@ -240,7 +240,7 @@ export function createApiApp(): Express {
     if (action === "delete_category") {
       const catId = req.query.id || req.body?.id;
       store.categories = store.categories.filter((c: any) => c.id !== catId && String(c.id) !== String(catId));
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Kategori silindi." });
     }
 
@@ -252,13 +252,13 @@ export function createApiApp(): Express {
       const idx = store.tags.findIndex((t: any) => t.id === tagId || t.name.toLowerCase() === tagData.name.toLowerCase());
       const newTag = { id: tagId, name: tagData.name, slug: tagData.slug || tagData.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), postCount: Number(tagData.postCount) || 0 };
       if (idx >= 0) store.tags[idx] = newTag; else store.tags.push(newTag);
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Etiket kaydedildi.", data: newTag });
     }
     if (action === "delete_tag") {
       const tagId = req.query.id || req.body?.id;
       store.tags = store.tags.filter((t: any) => t.id !== tagId && String(t.id) !== String(tagId));
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Etiket silindi." });
     }
 
@@ -270,7 +270,7 @@ export function createApiApp(): Express {
       const idx = store.comments.findIndex((c: any) => c.id === commId);
       if (idx >= 0) store.comments[idx] = { ...store.comments[idx], ...commData };
       else store.comments.unshift({ id: commId, postId: commData.postId || commData.post_id || "post-1", postTitle: commData.postTitle || commData.post_title || "Genel", authorName: commData.authorName || commData.author_name || "Ziyaretçi", authorEmail: commData.authorEmail || commData.author_email || "", content: commData.content || "", createdAt: new Date().toISOString().replace("T", " ").substring(0, 16), status: commData.status || "pending", likes: 0 });
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Yorum kaydedildi." });
     }
 
@@ -281,7 +281,7 @@ export function createApiApp(): Express {
       if (Array.isArray(payload.categories)) store.categories = payload.categories;
       if (Array.isArray(payload.tags)) store.tags = payload.tags;
       if (Array.isArray(payload.comments)) store.comments = payload.comments;
-      writeBlogStore(store);
+      await writeBlogStore(store);
       return res.json({ success: true, message: "Tüm blog verisi başarıyla senkronize edildi." });
     }
 
@@ -294,21 +294,21 @@ export function createApiApp(): Express {
 
   // ── Kahve store yardımcı ──────────────────────────────────────────
   interface CoffeeStore { rfqRequests: any[]; sampleRequests: any[]; assistantBriefs: any[]; contactMessages: any[] }
-  function readCoffeeStore(): CoffeeStore {
-    const db = getStore();
+  async function readCoffeeStore(): Promise<CoffeeStore> {
+    const db = await getStoreAsync();
     return {
-      rfqRequests: db.records('coffee:rfqRequests'),
-      sampleRequests: db.records('coffee:sampleRequests'),
-      assistantBriefs: db.records('coffee:assistantBriefs'),
-      contactMessages: db.records('coffee:contactMessages'),
+      rfqRequests: await db.records('coffee:rfqRequests'),
+      sampleRequests: await db.records('coffee:sampleRequests'),
+      assistantBriefs: await db.records('coffee:assistantBriefs'),
+      contactMessages: await db.records('coffee:contactMessages'),
     };
   }
-  function writeCoffeeStore(store: CoffeeStore) {
-    const db = getStore();
-    db.transaction(() => {
+  async function writeCoffeeStore(store: CoffeeStore) {
+    const db = await getStoreAsync();
+    await db.transaction(async () => {
       for (const [collection, items] of Object.entries(store)) {
-        const existing = new Set(db.records('coffee:' + collection).map((r: any) => r.reference));
-        for (const item of items) if (!existing.has(item.reference)) db.addRecord('coffee:' + collection, item);
+        const existing = new Set((await db.records('coffee:' + collection)).map((r: any) => r.reference));
+        for (const item of items) if (!existing.has(item.reference)) await db.addRecord('coffee:' + collection, item);
       }
     });
   }
@@ -317,7 +317,7 @@ export function createApiApp(): Express {
     res.json({ ok: true, service: "EXIMERA Supply Chain", database: "SQLite", timestamp: new Date().toISOString() });
   });
 
-  app.post("/api/rfq", (req: Request, res: Response) => {
+  app.post("/api/rfq", async (req: Request, res: Response) => {
     try {
       const data = (req.body ?? {}) as Record<string, unknown>;
       const errors: FieldErrors = {};
@@ -352,14 +352,14 @@ export function createApiApp(): Express {
         deliveryCountry, deliveryPoint, incoterms, timeframe, notes,
         status: "new", submittedAt: new Date().toISOString(),
       };
-      writeCoffeeStore({ ...readCoffeeStore(), rfqRequests: [entry, ...readCoffeeStore().rfqRequests] });
+      await writeCoffeeStore({ ...await readCoffeeStore(), rfqRequests: [entry, ...(await readCoffeeStore()).rfqRequests] });
       res.json({ ok: true, reference, message: "Talebiniz kaydedildi. Tedarikçi onayı sonrası değerlendirilecektir." });
     } catch (err: any) {
       res.status(500).json({ ok: false, message: err.message || "Kayıt başarısız." });
     }
   });
 
-  app.post("/api/sample-request", (req: Request, res: Response) => {
+  app.post("/api/sample-request", async (req: Request, res: Response) => {
     try {
       const data = (req.body ?? {}) as Record<string, unknown>;
       const errors: FieldErrors = {};
@@ -371,14 +371,14 @@ export function createApiApp(): Express {
       const notes = strOrNull(data.notes, 5000);
       if (Object.keys(errors).length) { res.status(400).json({ ok: false, errors }); return; }
       const reference = buildReference("SAMPLE");
-      writeCoffeeStore({ ...readCoffeeStore(), sampleRequests: [{ reference, companyName, contactName, email, productName, notes, status: "new", submittedAt: new Date().toISOString() }, ...readCoffeeStore().sampleRequests] });
+      await writeCoffeeStore({ ...await readCoffeeStore(), sampleRequests: [{ reference, companyName, contactName, email, productName, notes, status: "new", submittedAt: new Date().toISOString() }, ...(await readCoffeeStore()).sampleRequests] });
       res.json({ ok: true, reference, message: "Numune talebiniz kaydedildi." });
     } catch (err: any) {
       res.status(500).json({ ok: false, message: err.message || "Kayıt başarısız." });
     }
   });
 
-  app.post("/api/assistant", (req: Request, res: Response) => {
+  app.post("/api/assistant", async (req: Request, res: Response) => {
     const data = (req.body ?? {}) as Record<string, unknown>;
     const answers = strRecord(data.answers);
     const finalize = data.finalize === true;
@@ -389,11 +389,11 @@ export function createApiApp(): Express {
     }
     const reference = buildReference("RFQ");
     const brief = { reference, answers, submittedAt: new Date().toISOString() };
-    writeCoffeeStore({ ...readCoffeeStore(), assistantBriefs: [brief, ...readCoffeeStore().assistantBriefs] });
+    await writeCoffeeStore({ ...await readCoffeeStore(), assistantBriefs: [brief, ...(await readCoffeeStore()).assistantBriefs] });
     res.json({ ok: true, reference, message: "Görüşmeniz kaydedildi. Tedarikçi onayı sonrası değerlendirilecektir." });
   });
 
-  app.post("/api/contact", (req: Request, res: Response) => {
+  app.post("/api/contact", async (req: Request, res: Response) => {
     try {
       const data = (req.body ?? {}) as Record<string, unknown>;
       const name = str(data.name, 120)!;
@@ -402,7 +402,7 @@ export function createApiApp(): Express {
       const message = str(data.message, 5000)!;
       if (!EMAIL_RE.test(email)) { res.status(400).json({ ok: false, errors: { email: "Geçerli bir e-posta adresi girin." } }); return; }
       const reference = buildReference("MSG");
-      writeCoffeeStore({ ...readCoffeeStore(), contactMessages: [{ reference, name, email, subject, message, status: "new", submittedAt: new Date().toISOString() }, ...readCoffeeStore().contactMessages] });
+      await writeCoffeeStore({ ...await readCoffeeStore(), contactMessages: [{ reference, name, email, subject, message, status: "new", submittedAt: new Date().toISOString() }, ...(await readCoffeeStore()).contactMessages] });
       res.json({ ok: true, reference, message: "İletişim mesajınız kaydedildi." });
     } catch (err: any) {
       res.status(500).json({ ok: false, message: err.message || "Kayıt başarısız." });
@@ -434,7 +434,7 @@ export function createApiApp(): Express {
   app.all(['/api/db/test-connection', '/api/db/create-database', '/api/db/execute-query'], requireAdmin, (_req: Request, res: Response) => res.status(410).json({ error: 'Sistem SQLite kullanıyor. /api/storage/database endpointini kullanın.' }));
 
   // ── Kural tabanlı yapay zekâ endpoint'leri (LLM'siz) ───────────────
-  app.post("/api/gemini/analyze-theme", requireAdmin, (req: Request, res: Response) => {
+  app.post("/api/gemini/analyze-theme", requireAdmin, async (req: Request, res: Response) => {
     try {
       const { files } = req.body;
       if (!files || typeof files !== "object") { res.status(400).json({ error: "Dosya listesi sağlanmadı." }); return; }
@@ -445,7 +445,7 @@ export function createApiApp(): Express {
     }
   });
 
-  app.post("/api/gemini/generate-code", requireAdmin, (req: Request, res: Response) => {
+  app.post("/api/gemini/generate-code", requireAdmin, async (req: Request, res: Response) => {
     try {
       const { prompt, currentFile, files, plugins, type } = req.body;
       if (!prompt || typeof prompt !== "string") { res.status(400).json({ error: "İstek (prompt) zorunlu." }); return; }
@@ -456,7 +456,7 @@ export function createApiApp(): Express {
     }
   });
 
-  app.post("/api/gemini/apply-security-fix", requireAdmin, (req: Request, res: Response) => {
+  app.post("/api/gemini/apply-security-fix", requireAdmin, async (req: Request, res: Response) => {
     try {
       const { finding, files, plugins } = req.body;
       if (!finding || typeof finding !== "object") { res.status(400).json({ error: "Bulgu (finding) zorunlu." }); return; }
@@ -467,7 +467,7 @@ export function createApiApp(): Express {
     }
   });
 
-  app.post("/api/gemini/chat", requireAdmin, (req: Request, res: Response) => {
+  app.post("/api/gemini/chat", requireAdmin, async (req: Request, res: Response) => {
     try {
       const { messages } = req.body;
       if (!messages || !Array.isArray(messages)) { res.status(400).json({ error: "Geçersiz mesaj listesi." }); return; }

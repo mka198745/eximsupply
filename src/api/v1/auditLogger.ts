@@ -1,4 +1,4 @@
-import { getStore } from '../../server/database';
+import { getStore, getStoreAsync } from '../../server/database';
 import { Request, Response, NextFunction } from 'express';
 
 export interface AuditLogEntry {
@@ -53,13 +53,14 @@ export function auditLoggerMiddleware(req: Request, res: Response, next: NextFun
       anomalyDetected = true;
       securityFlags.push('HIGH_FREQUENCY_SPIKE_DETECTED');
       
-      {
-        getStore().addRecord('api:security-alert',{
+      void (async () => {
+        const store = await getStoreAsync();
+        store.addRecord('api:security-alert', {
           timestamp: new Date().toISOString(),
           message: `Anomalous API Spike: IP [${clientIp}] sent ${userTracker.count} requests in <10 seconds on ${req.method} ${req.path}`,
           severity: userTracker.count > 40 ? 'critical' : 'high'
         });
-      }
+      })();
     }
 
     if (res.statusCode >= 400) {
@@ -80,16 +81,20 @@ export function auditLoggerMiddleware(req: Request, res: Response, next: NextFun
       securityFlags
     };
 
-    try {getStore().addRecord('api:audit',logEntry);} catch(error) {console.error('Audit persistence failed',error);}
+    try { getStore().addRecord('api:audit',logEntry); } catch(error) {console.error('Audit persistence failed',error);}
   });
 
   next();
 }
 
-export function getAuditLogs(): AuditLogEntry[] {
-  return getStore().records<AuditLogEntry>('api:audit').slice(0,200);
+export async function getAuditLogs(): Promise<AuditLogEntry[]> {
+  const store = await getStoreAsync();
+  const logs = await store.records<AuditLogEntry>('api:audit');
+  return logs.slice(0,200);
 }
 
-export function getSecurityAlerts() {
-  return getStore().records('api:security-alert').slice(0,50);
+export async function getSecurityAlerts() {
+  const store = await getStoreAsync();
+  const alerts = await store.records('api:security-alert');
+  return alerts.slice(0,50);
 }

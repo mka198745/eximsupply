@@ -7,7 +7,7 @@ import { getStore } from '../src/server/database';
 const username = process.argv[2] || 'gecici_admin';
 const password = 'Exim-' + randomBytes(12).toString('base64url') + '!';
 const expiresAt = Date.now() + 24 * 60 * 60 * 1000;
-const db = getStore();
+const db=getStore() as any;
 try {
   db.transaction(()=>{
     db.createAdmin(username,password);
@@ -21,4 +21,4 @@ try {
   }
   writeFileSync('.env',env,{mode:0o600});chmodSync('.env',0o600);
   console.log(`Geçici yönetici oluşturuldu.\nKullanıcı adı: ${username}\nŞifre: ${password}\nBitiş (UTC): ${new Date(expiresAt).toISOString()}\nSunucuyu yeniden başlatın. Otomatik giriş için parola tarayıcıya gönderilmez.\nKapatmak için .env içinde WXM_TEMP_LOGIN_ENABLED=false yapıp sunucuyu yeniden başlatın.`);
-} finally {db.db.close();}
+} finally {(db as any).db.close();}

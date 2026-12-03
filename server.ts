@@ -19,13 +19,13 @@ import { createServer } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { createApiApp } from "./src/server/apiApp";
-import { getStore } from "./src/server/database";
+import { initStore, getStore } from "./src/server/database";
 import { seedKnowledgeBase } from "./src/server/ruleEngine";
 
 async function start() {
-  // Veritabanı & bilgi havuzu başlat
-  getStore();
-  seedKnowledgeBase();
+  // Veritabanı & bilgi havuzu başlat (SQLite sync / MySQL async)
+  await initStore();
+  await seedKnowledgeBase();
 
   const next = await import("next");
   const nextConfig = (await import("./next.config")).default;

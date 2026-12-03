@@ -3,7 +3,7 @@ import { backup } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { getStore } from '../src/server/database';
-const db=getStore();
+const db=getStore() as any;
 const target=process.argv[2] || path.join(path.dirname(db.filename),'backups',`eximera-${new Date().toISOString().replaceAll(':','-')}.sqlite`);
 mkdirSync(path.dirname(target),{recursive:true});
 await backup(db.db,target);
