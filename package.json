@@ -13,7 +13,7 @@
     "test:database": "node --import tsx --test tests/database.test.ts tests/database-client.test.ts",
     "dev": "next dev",
     "build": "next build",
-    "start": "NODE_ENV=production next start",
+    "start": "NODE_ENV=production node --import tsx server.ts",
     "lint": "next lint"
   },
   "dependencies": {
