@@ -1,3 +1,5 @@
+"use client";
+
 import { databaseState, databaseUser, apiRequest, initializeDatabaseState, flushDatabaseState } from './utils/databaseState';
 /**
  * EXIMERA NEXUS — Enterprise Supply Chain Management Website
@@ -49,11 +51,12 @@ import { DEFAULT_PAGES } from './wxm/data/defaultConfig';
 import { mergeWithDefaultPages } from './wxm/data/allSystemPages';
 import { useSEOMetadata } from './utils/useSEOMetadata';
 
-// Global styles injection
-import './styles/global.css';
+// Global styles are provided via app/globals.css (Next.js layout)
 
 export default function App() {
-  const [pathname, setPathname] = useState(window.location.pathname);
+  const [pathname, setPathname] = useState(
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
   const [authRole, setAuthRole] = useState<string | null>(() => databaseUser()?.role || null);
   useEffect(() => {
     const sync = () => setAuthRole(databaseUser()?.role || null);
@@ -358,7 +361,7 @@ export default function App() {
   const isBlogPage = pathname === '/blog' ||
                      pathname === '/blog/' ||
                      pathname.startsWith('/blog') ||
-                     window.location.hash === '#blog';
+                     (typeof window !== 'undefined' && window.location.hash === '#blog');
 
   const isPortalPage = pathname === '/portal' ||
                        pathname === '/portal/' ||

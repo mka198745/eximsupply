@@ -1,13 +1,13 @@
 import { getStore } from '../../server/database';
 import { Router } from 'express';
-import { edgeWafMiddleware, wafStats } from './gateway.js';
-import { extractAuthSessionMiddleware, requireRole, requireMfa, validateAbacContext } from './auth.js';
-import { validateSchema, verifyHmacSignature } from './schema.js';
-import { circuitBreakerGuard, getCircuitBreakerHealth, resetCircuitBreaker } from './circuitBreaker.js';
-import { auditLoggerMiddleware, getAuditLogs, getSecurityAlerts } from './auditLogger.js';
-import { getProducerDbStatus } from '../../panels/producer/database.config.js';
-import { getBuyerDbStatus } from '../../panels/buyer/database.config.js';
-import { getPartnerDbStatus } from '../../panels/partner/database.config.js';
+import { edgeWafMiddleware, wafStats } from './gateway';
+import { extractAuthSessionMiddleware, requireRole, requireMfa, validateAbacContext } from './auth';
+import { validateSchema, verifyHmacSignature } from './schema';
+import { circuitBreakerGuard, getCircuitBreakerHealth, resetCircuitBreaker } from './circuitBreaker';
+import { auditLoggerMiddleware, getAuditLogs, getSecurityAlerts } from './auditLogger';
+import { getProducerDbStatus } from '../../panels/producer/database.config';
+import { getBuyerDbStatus } from '../../panels/buyer/database.config';
+import { getPartnerDbStatus } from '../../panels/partner/database.config';
 
 export const apiV1Router = Router();
 

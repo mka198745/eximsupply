@@ -1,6 +1,7 @@
 node_modules/
 build/
 dist/
+.next/
 coverage/
 .DS_Store
 *.log
@@ -13,3 +14,4 @@ coverage/
 *.db
 *.db-*
 data/backups/
+tsconfig.tsbuildinfo
