@@ -1,0 +1,69 @@
+# EXIMERA NEXUS WordPress Teması ve Eklentileri Kurulum Kılavuzu
+
+Bu dosya, EXIMERA NEXUS teması ve beraberindeki özel eklentilerin Türkçe dil seçeneği ile birlikte nasıl kurulacağını ve demo içeriklerin nasıl yükleneceğini adım adım açıklamaktadır.
+
+---
+
+## 1. Gereksinimler
+* WordPress sürümü: En az 6.5
+* PHP sürümü: En az 8.3 (Gerekli PHP eklentisi: `intl`)
+* Temiz bir WordPress kurulumu önerilir (çakışmaları önlemek için).
+
+---
+
+## 2. Tema ve Eklentilerin Kurulumu
+
+### Adım A: Temanın Yüklenmesi
+1. WordPress Yönetici Paneline giriş yapın (`/wp-admin`).
+2. **Görünüm (Appearance) -> Temalar (Themes)** sayfasına gidin.
+3. Üst kısımdaki **Yeni Ekle (Add New)** butonuna ve ardından **Tema Yükle (Upload Theme)** seçeneğine tıklayın.
+4. Dosya seçiciyi kullanarak `eximera-nexus.zip` dosyasını seçin ve yükleyip etkinleştirin.
+   * Alternatif olarak: Klasörde yer alan `eximera-nexus` dizinini doğrudan sunucunuzdaki `/wp-content/themes/` klasörüne kopyalayabilirsiniz.
+
+### Adım B: Eklentilerin Yüklenmesi
+Aşağıdaki özel eklentileri sırasıyla kurup etkinleştirmeniz gerekmektedir:
+1. `eximera-core` (Zorunlu - Özel Post Tipleri ve Taksonomileri kaydeder)
+2. `eximera-leads` (Aday Yönetimi Paneli)
+3. `eximera-chat` (Sohbet Robotu/Asistan eklentisi)
+4. `eximera-careers` (Kariyer/Başvuru yönetimi)
+
+**Kurulum Yöntemi:**
+* Bu 4 eklenti klasörünü (`plugins/` klasörünün içindeki dizinleri) sunucunuzun `/wp-content/plugins/` dizinine yükleyin.
+* WordPress panelinde **Eklentiler (Plugins) -> Yüklü Eklentiler (Installed Plugins)** bölümüne gidin.
+* Tüm **EXIMERA** eklentilerini seçip **Etkinleştir (Activate)** seçeneğine tıklayın.
+
+---
+
+## 3. Türkçe Dil Seçeneği ve Yapılandırma
+
+Tema ve tüm 4 eklenti yerleşik Türkçe dil dosyaları (`languages/*-tr_TR.po` / `.mo`) ile birlikte hazırlanmıştır. 
+WordPress sitenizin genel dilini Türkçe yaptığınızda, tüm arayüz, formlar, hata mesajları ve yönetici paneli alanları otomatik olarak Türkçe olacaktır.
+
+### Adım A: Sitenin Türkçe Yapılması
+1. **Ayarlar (Settings) -> Genel (General)** sayfasına gidin.
+2. **Site Dili (Site Language)** ayarını **Türkçe** olarak değiştirin.
+3. Değişiklikleri kaydedin.
+
+### Adım B: URL Yapılandırması ve Yönlendirmeler
+Temanın bünyesindeki Özel Çok Dilli Motor (Multilingual Engine), `/en/` ve `/tr/` öneklerini kullanarak dil yönlendirmesini otomatik gerçekleştirir.
+1. Kurulum sonrasında URL yapısının doğru çalışması için **Ayarlar (Settings) -> Kalıcı Bağlantılar (Permalinks)** sayfasına gidin.
+2. **Yazı ismi (Post name)** seçeneğini işaretleyin ve ayarları kaydedin (bu işlem rewrite kurallarını sıfırlayacaktır).
+
+---
+
+## 4. Demo İçeriklerin İçe Aktarılması
+
+Tüm demo içerikler (Sayfalar, Hizmetler, Ülkeler, Sektörler, Kariyerler, Blog Yazıları ve Başarı Hikayeleri) hem İngilizce hem de Türkçe dillerinde eşleştirilmiş ve birleştirilmiş olarak tek bir dosyada sunulmuştur:
+
+* **Bilingual Unified Dosyası:** `eximera-nexus-bilingual-unified.xml` (Bu dosya tüm İngilizce ve Türkçe içerikleri aynı anda, birbiriyle ilişkili şekilde sisteme aktarır).
+
+**İçe Aktarma Adımları:**
+1. WordPress panelinde **Araçlar (Tools) -> İçe Aktar (Import)** sayfasına gidin.
+2. Listenin en altında bulunan **WordPress** başlığı altındaki **Şimdi Kur (Install Now)** seçeneğine tıklayarak WordPress İçe Aktarıcıyı kurun ve ardından **İçe Aktarıcıyı Çalıştır (Run Importer)** deyin.
+3. `demo-content/eximera-nexus-bilingual-unified.xml` dosyasını seçip yükleyin.
+4. İçe aktarma sırasında yazarları sitenizdeki bir yönetici kullanıcıya atayın ve **Dosya eklerini indir ve içe aktar (Download and import file attachments)** kutucuğunu işaretleyin.
+
+
+---
+
+Kurulum tamamlanmıştır! Herhangi bir teknik sorunda `governance/` klasöründeki yönergeleri inceleyebilirsiniz.

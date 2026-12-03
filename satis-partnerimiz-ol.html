@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satış Partnerimiz Ol | GlobalChain</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #050C1F;
+    --navy-mid: #0C1A3A;
+    --navy-light: #132248;
+    --gold: #F0A500;
+    --gold-dim: #C8871C;
+    --gold-glow: rgba(240,165,0,0.15);
+    --white: #F0EDE6;
+    --white-dim: rgba(240,237,230,0.6);
+    --white-faint: rgba(240,237,230,0.1);
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(5,12,31,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: background 0.3s;
+  }
+  .logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+  .logo span { color: var(--gold); }
+  nav a {
+    color: var(--white-dim); font-size: 0.875rem; text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 0.5rem 1.25rem; border-radius: 6px;
+    font-weight: 700; font-size: 0.8rem; letter-spacing: 0.03em;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+  .btn-buyer-solutions-satis {
+    background: #0dd3c5;
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    transition: all 0.2s ease-in-out !important;
+    text-decoration: none;
+    box-shadow: 0 0 12px rgba(13,211,197,0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .btn-buyer-solutions-satis:hover {
+    background: #0bc2b5;
+    box-shadow: 0 0 18px rgba(13,211,197,0.6);
+    transform: scale(1.02);
+  }
+  .pulse-dot-turquoise-html {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+  }
+  .pulse-dot-turquoise-html::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulse-ring-turquoise-html 1.5s infinite ease-in-out;
+  }
+  @keyframes pulse-ring-turquoise-html {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(3.2); opacity: 0; }
+  }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 5vw 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+    opacity: 0.45;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem; position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: inline-block; width: 2rem; height: 1px;
+    background: var(--gold); vertical-align: middle; margin: 0 0.75rem;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.03em;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.5s ease forwards;
+  }
+  h1 .accent { color: var(--gold); }
+  .hero-sub {
+    max-width: 600px; margin: 1.5rem auto 0;
+    font-size: 1.05rem; color: var(--white-dim);
+    line-height: 1.75;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.7s ease forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.9s ease forwards;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.875rem 2rem; border-radius: 8px;
+    font-weight: 800; font-size: 0.95rem;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(240,165,0,0);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(240,165,0,0.3);
+  }
+  .btn-ghost {
+    border: 1px solid var(--glass-border);
+    color: var(--white); padding: 0.875rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(240,165,0,0.4); background: var(--gold-glow); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 1.1s ease forwards;
+  }
+  .stat-item { text-align: center; }
+  .stat-number { font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: var(--white-dim); margin-top: 0.25rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .section-desc {
+    font-size: 1rem; color: var(--white-dim);
+    max-width: 560px; margin-top: 0.75rem; line-height: 1.8;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* HOW IT WORKS */
+  #how { background: var(--navy-mid); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .step-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 2rem 1.5rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    opacity: 0; transform: translateY(24px);
+  }
+  .step-card.visible { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s; }
+  .step-card:hover {
+    border-color: rgba(240,165,0,0.3);
+    box-shadow: 0 0 40px rgba(240,165,0,0.06);
+    transform: translateY(-4px);
+  }
+  .step-card::before {
+    content: attr(data-step);
+    position: absolute; top: 1.25rem; right: 1.5rem;
+    font-size: 3.5rem; font-weight: 900;
+    color: rgba(240,165,0,0.06); line-height: 1;
+  }
+  .step-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--gold-glow); border: 1px solid rgba(240,165,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+  }
+  .step-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step-card p { font-size: 0.875rem; color: var(--white-dim); line-height: 1.7; }
+
+  /* BENEFITS */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .benefits-visual {
+    background: var(--navy-mid);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .benefit-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem; border-radius: 10px;
+    border: 1px solid transparent;
+    transition: background 0.25s, border-color 0.25s;
+    cursor: default;
+    opacity: 0; transform: translateX(-16px);
+  }
+  .benefit-row.visible { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease, background 0.25s, border-color 0.25s; }
+  .benefit-row:hover { background: var(--gold-glow); border-color: rgba(240,165,0,0.2); }
+  .benefit-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .benefit-row h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .benefit-row p { font-size: 0.825rem; color: var(--white-dim); line-height: 1.6; }
+
+  .earn-card {
+    background: linear-gradient(135deg, rgba(240,165,0,0.12), rgba(240,165,0,0.04));
+    border: 1px solid rgba(240,165,0,0.25);
+    border-radius: 16px; padding: 2.5rem;
+    text-align: center;
+    opacity: 0; transform: translateY(20px);
+  }
+  .earn-card.visible { opacity: 1; transform: none; transition: opacity 0.6s 0.2s ease, transform 0.6s 0.2s ease; }
+  .earn-big { font-size: 4rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .earn-label { font-size: 0.85rem; color: var(--white-dim); margin-top: 0.5rem; }
+  .earn-divider { width: 40px; height: 2px; background: var(--gold); margin: 1.5rem auto; opacity: 0.4; }
+  .earn-desc { font-size: 0.95rem; color: var(--white-dim); line-height: 1.75; }
+
+  /* SERVICES */
+  #services { background: var(--navy-mid); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .service-chip {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px; padding: 1.25rem;
+    font-size: 0.85rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.75rem;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    opacity: 0; transform: scale(0.96);
+  }
+  .service-chip.visible { opacity: 1; transform: scale(1); transition: opacity 0.4s ease, transform 0.4s ease, background 0.25s, border-color 0.25s; }
+  .service-chip:hover { background: rgba(240,165,0,0.07); border-color: rgba(240,165,0,0.25); transform: translateY(-2px); }
+  .service-chip .chip-icon { font-size: 1.25rem; }
+
+  /* WHO */
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .who-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 1.75rem;
+    opacity: 0; transform: translateY(20px);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .who-card.visible { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s; }
+  .who-card:hover { border-color: rgba(240,165,0,0.25); transform: translateY(-3px); }
+  .who-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .who-card p { font-size: 0.85rem; color: var(--white-dim); line-height: 1.7; }
+  .who-tag {
+    display: inline-block; background: var(--gold-glow);
+    border: 1px solid rgba(240,165,0,0.2);
+    color: var(--gold); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.625rem; border-radius: 4px; margin-bottom: 1rem;
+  }
+
+  /* FORM */
+  #apply {
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+    padding: 6rem 5vw;
+  }
+  .form-wrap {
+    width: 100%; max-width: 640px;
+    background: var(--navy-mid);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 3rem;
+    margin-top: 3rem;
+    text-align: left;
+    opacity: 0; transform: translateY(30px);
+  }
+  .form-wrap.visible { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s ease; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block; font-size: 0.78rem; font-weight: 600;
+    color: var(--white-dim); margin-bottom: 0.5rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px; padding: 0.75rem 1rem;
+    color: var(--white); font-family: 'Inter', sans-serif;
+    font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: rgba(240,165,0,0.5); background: rgba(240,165,0,0.03);
+  }
+  .form-group select option { background: var(--navy-mid); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--navy);
+    border: none; border-radius: 8px; padding: 1rem;
+    font-size: 1rem; font-weight: 800; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    letter-spacing: 0.02em;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+  .form-note {
+    text-align: center; font-size: 0.78rem; color: var(--white-dim);
+    margin-top: 1rem;
+  }
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+  }
+  .success-msg .check { font-size: 3rem; margin-bottom: 1rem; }
+  .success-msg h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .success-msg p { color: var(--white-dim); font-size: 0.9rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--glass-border);
+    padding: 2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; color: var(--white-dim);
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    width: 60px; height: 3px; background: var(--gold);
+    margin: 1.5rem 0; border-radius: 2px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.6); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .hero-actions { flex-direction: column; align-items: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Global<span>Chain</span></div>
+  <div class="nav-links">
+    <a href="#how">Nasıl Çalışır</a>
+    <a href="#services">Hizmetler</a>
+    <a href="/anahtar-teslim-urun-tedarigi" class="btn-buyer-solutions-satis">
+      <span class="pulse-dot-turquoise-html"></span>
+      Alıcı Çözümlerimiz
+    </a>
+    <a href="#apply" class="nav-cta">Başvur</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-eyebrow">Satış Ortaklığı Programı</div>
+  <h1>Küresel Tedarik Zincirini<br><span class="accent">Birlikte Büyütelim</span></h1>
+  <p class="hero-sub">
+    Alıcı ve satıcı arasındaki tüm süreci yöneten tedarik zinciri şirketimizin satış partnerlik ağına katılın. Kâr payı ortaklığıyla çalışın, sınırları olmayan bir gelir modeli kurun.
+  </p>
+  <div class="hero-actions">
+    <a href="#apply" class="btn-primary">Hemen Başvur →</a>
+    <a href="#how" class="btn-ghost">Nasıl Çalışır?</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">%100</div>
+      <div class="stat-label">Uçtan Uca Hizmet</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">7+</div>
+      <div class="stat-label">Entegre Süreç</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">₀</div>
+      <div class="stat-label">Başlangıç Maliyeti</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header">
+    <div class="section-label">İş Modeli</div>
+    <h2 class="section-title">Nasıl Çalışıyoruz?</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">
+      Siz müşteriyi bize yönlendirin, geri kalanını biz halledelim. Satınalmadan teslimat aşamasına kadar her adımı şirketimiz yönetir.
+    </p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card" data-step="01">
+      <div class="step-icon">🤝</div>
+      <h3>Müşteriyi Tanıştırırsınız</h3>
+      <p>Mal veya hizmet satın almak isteyen firmayı şirketimizle iletişime geçirirsiniz. Kaynağı siz olarak kayıt altına alınır.</p>
+    </div>
+    <div class="step-card" data-step="02">
+      <div class="step-icon">🔍</div>
+      <h3>Biz Tedarikçiyi Buluruz</h3>
+      <p>Onaylı tedarikçi ağımızdan en uygun üretici veya tedarikçiyi seçer, tüm müzakereleri yürütürüz.</p>
+    </div>
+    <div class="step-card" data-step="03">
+      <div class="step-icon">⚙️</div>
+      <h3>Tüm Süreçler Yönetilir</h3>
+      <p>Kalite kontrol, sigorta, lojistik, gümrükleme ve iç nakliye dahil tüm operasyon eksiksiz tamamlanır.</p>
+    </div>
+    <div class="step-card" data-step="04">
+      <div class="step-icon">📦</div>
+      <h3>Teslimat ve Ciro</h3>
+      <p>Mal, alıcıya şirketimiz üzerinden ciro edilerek teslim edilir. Alıcı bizi tedarikçi, üretici bizi alıcı tanır.</p>
+    </div>
+    <div class="step-card" data-step="05">
+      <div class="step-icon">💰</div>
+      <h3>Kâr Payınızı Alırsınız</h3>
+      <p>İşlem tamamlandıktan sonra belirlenen kâr payı oranı üzerinden kazancınız hesaplanarak tarafınıza aktarılır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="benefits-grid">
+    <div>
+      <div class="section-label">Partner Avantajları</div>
+      <h2 class="section-title">Neden Satış Partnerimiz<br>Olmalısınız?</h2>
+      <div class="section-divider"></div>
+      <div class="benefits-visual">
+        <div class="benefit-row">
+          <div class="benefit-icon">🌍</div>
+          <div>
+            <h4>Küresel Tedarikçi Ağı</h4>
+            <p>Doğrulanmış, onaylı tedarikçilerden oluşan uluslararası ağımız sayesinde müşterinize her sektörden çözüm sunabilirsiniz.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon">🛡️</div>
+          <div>
+            <h4>Operasyonel Risk Sıfır</h4>
+            <p>Lojistik, gümrük, sigorta, kalite kontrol gibi tüm operasyonel yük tamamen şirketimize ait. Siz sadece ilişkiyi yönetirsiniz.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon">📈</div>
+          <div>
+            <h4>Ölçeklenebilir Gelir</h4>
+            <p>Ne kadar çok müşteri getirirseniz gelir o kadar büyür. Sabit maaş değil, performansa dayalı kâr paylaşımı.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon">🤝</div>
+          <div>
+            <h4>Anahtar Teslim Destek</h4>
+            <p>Teklif hazırlama, teknik bilgi, sunum materyalleri dahil satış sürecinizde yanınızdayız.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="earn-card">
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Kazanç Modeli</div>
+        <div class="earn-big">Kâr Payı</div>
+        <div class="earn-label">Her işlem üzerinden gelir ortaklığı</div>
+        <div class="earn-divider"></div>
+        <div class="earn-desc">
+          Getirdiğiniz her müşterinin yaptığı alım üzerinden belirlenen kâr payı oranına göre kazanç elde edersiniz. Sermaye gerekmez, stok tutmazsınız, operasyon yürütmezsiniz.
+        </div>
+        <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div style="background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:1.5rem;font-weight:900;color:var(--gold);">✓</div>
+            <div style="font-size:0.78rem;color:var(--white-dim);margin-top:0.25rem;">Sermayesiz</div>
+          </div>
+          <div style="background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:1.5rem;font-weight:900;color:var(--gold);">✓</div>
+            <div style="font-size:0.78rem;color:var(--white-dim);margin-top:0.25rem;">Uzaktan Çalış</div>
+          </div>
+          <div style="background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:1.5rem;font-weight:900;color:var(--gold);">✓</div>
+            <div style="font-size:0.78rem;color:var(--white-dim);margin-top:0.25rem;">Sınırsız Kazanç</div>
+          </div>
+          <div style="background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.15);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:1.5rem;font-weight:900;color:var(--gold);">✓</div>
+            <div style="font-size:0.78rem;color:var(--white-dim);margin-top:0.25rem;">Tam Destek</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">Hizmet Portföyü</div>
+    <h2 class="section-title">Sunduğumuz Entegre Hizmetler</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Müşteriniz yalnızca bizimle iletişime geçer. Tüm bu hizmetleri tek çatı altında yönetiriz.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-chip"><span class="chip-icon">🔎</span> Tedarikçi Araştırma &amp; Doğrulama</div>
+    <div class="service-chip"><span class="chip-icon">📋</span> Satınalma Süreç Yönetimi</div>
+    <div class="service-chip"><span class="chip-icon">🏭</span> Üretim Kalite Kontrolü</div>
+    <div class="service-chip"><span class="chip-icon">🔬</span> Bağımsız Gözetim Hizmetleri</div>
+    <div class="service-chip"><span class="chip-icon">🚢</span> Yükleme &amp; Lojistik</div>
+    <div class="service-chip"><span class="chip-icon">🛡️</span> Kargo Sigorta İşlemleri</div>
+    <div class="service-chip"><span class="chip-icon">🌐</span> Uluslararası Nakliye</div>
+    <div class="service-chip"><span class="chip-icon">📑</span> Gümrükleme Hizmetleri</div>
+    <div class="service-chip"><span class="chip-icon">🚛</span> İç Nakliye &amp; Dağıtım</div>
+    <div class="service-chip"><span class="chip-icon">🏢</span> Forwarder Hizmetleri</div>
+    <div class="service-chip"><span class="chip-icon">📦</span> Depolama &amp; Elleçleme</div>
+    <div class="service-chip"><span class="chip-icon">📊</span> Tedarik Zinciri Danışmanlığı</div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section id="who">
+  <div class="section-header">
+    <div class="section-label">Hedef Kitle</div>
+    <h2 class="section-title">Kim Başvurabilir?</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Ticari ilişkileri olan, sektör deneyimli veya geniş ağa sahip her profesyonele kapımız açık.</p>
+  </div>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-tag">Uygun</div>
+      <h3>Ticaret &amp; İhracat Danışmanları</h3>
+      <p>Dış ticaret alanında deneyimli, ithalat-ihracat firmalarıyla bağlantıları olan profesyoneller.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-tag">Uygun</div>
+      <h3>Lojistik Sektörü Profesyonelleri</h3>
+      <p>Nakliye, gümrük veya lojistik sektöründe çalışmakta olan ya da bu alanlarda network sahibi kişiler.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-tag">Uygun</div>
+      <h3>Satış &amp; İş Geliştirme Uzmanları</h3>
+      <p>B2B satış deneyimi olan, kurumsal müşteri tabanına sahip ya da güçlü şirket ağları bulunan kişiler.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-tag">Uygun</div>
+      <h3>Serbest Ticaret Temsilcileri</h3>
+      <p>Bağımsız çalışmak isteyen, portföyüne yeni gelir kanalı eklemek isteyen girişimci ruhlu profesyoneller.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY FORM -->
+<section id="apply">
+  <div class="section-label">Başvuru</div>
+  <h2 class="section-title">Satış Partnerimiz Ol</h2>
+  <div class="section-divider" style="margin: 1.5rem auto;"></div>
+  <p class="section-desc" style="text-align:center;margin:0 auto;">
+    Formu doldurun, ekibimiz en kısa sürede sizinle iletişime geçsin.
+  </p>
+
+  <div class="form-wrap" id="form-wrap">
+    <div id="form-content">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ad Soyad *</label>
+          <input type="text" id="f-name" placeholder="Adınız Soyadınız">
+        </div>
+        <div class="form-group">
+          <label>Şirket / Unvan</label>
+          <input type="text" id="f-company" placeholder="Şirket adı veya pozisyon">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>E-posta *</label>
+          <input type="email" id="f-email" placeholder="ornek@sirket.com">
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" id="f-phone" placeholder="+90 5XX XXX XX XX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Sektör Deneyiminiz</label>
+        <select id="f-sector">
+          <option value="">Seçiniz...</option>
+          <option>Dış Ticaret / İthalat-İhracat</option>
+          <option>Lojistik / Nakliye</option>
+          <option>Gümrükleme</option>
+          <option>Satış &amp; İş Geliştirme</option>
+          <option>Üretim / Sanayi</option>
+          <option>Danışmanlık</option>
+          <option>Diğer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kendinizi Kısaca Tanıtın</label>
+        <textarea id="f-note" placeholder="Deneyimleriniz, çalıştığınız sektörler, müşteri portföyünüz hakkında kısa bilgi..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Başvurumu Gönder →</button>
+      <p class="form-note">Bilgileriniz gizli tutulur. Size 48 saat içinde dönüş yapılır.</p>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <div class="check">✅</div>
+      <h3>Başvurunuz Alındı!</h3>
+      <p>Ekibimiz en kısa sürede sizinle iletişime geçecek.<br>İlginiz için teşekkür ederiz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Global<span>Chain</span></div>
+  <div>© 2025 GlobalChain. Tüm hakları saklıdır.</div>
+</footer>
+
+<script>
+// ── HERO CANVAS ──────────────────────────────────────────────
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, nodes, animId;
+
+function resize() {
+  W = canvas.width = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+
+function makeNodes(n) {
+  return Array.from({length: n}, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 2 + 1,
+    pulse: Math.random() * Math.PI * 2,
+  }));
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  const t = Date.now() * 0.001;
+
+  nodes.forEach(nd => {
+    nd.x += nd.vx; nd.y += nd.vy;
+    if (nd.x < 0) nd.x = W;
+    if (nd.x > W) nd.x = 0;
+    if (nd.y < 0) nd.y = H;
+    if (nd.y > H) nd.y = 0;
+  });
+
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 140) {
+        const alpha = (1 - dist / 140) * 0.25;
+        ctx.strokeStyle = `rgba(240,165,0,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  nodes.forEach(nd => {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.5 + nd.pulse);
+    ctx.fillStyle = `rgba(240,165,0,${0.3 + pulse * 0.5})`;
+    ctx.beginPath();
+    ctx.arc(nd.x, nd.y, nd.r * (1 + pulse * 0.4), 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  animId = requestAnimationFrame(draw);
+}
+
+function initCanvas() {
+  resize();
+  nodes = makeNodes(60);
+  if (animId) cancelAnimationFrame(animId);
+  draw();
+}
+
+window.addEventListener('resize', () => { resize(); });
+initCanvas();
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.step-card, .benefit-row, .earn-card, .service-chip, .who-card, .form-wrap');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── FORM ──────────────────────────────────────────────────────
+function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  if (!name || !email) {
+    alert('Lütfen en azından adınızı ve e-postanızı doldurun.');
+    return;
+  }
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

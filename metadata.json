@@ -1,0 +1,6 @@
+{
+  "name": "WordPress Theme Assistant",
+  "description": "Enterprise Website Experience Manager (WXM) for Eximera Trade. Supports theme editing, dynamic block layout compilation, media optimization, SEO meta indexing, and security auditing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

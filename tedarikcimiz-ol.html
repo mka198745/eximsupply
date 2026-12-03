@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tedarikçimiz Ol | GlobalChain</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;650;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ── GLOBAL RESET & VARIABLES ── */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            --orange: #e11d48; /* fallback, primary is high-contrast orange #ea580c */
+            --orange-primary: #ea580c;
+            --orange-glow: rgba(234, 88, 12, 0.15);
+            --bg-dark: #030712;
+            --bg-dark-gray: #0b0f19;
+            --border-glass: rgba(255, 255, 255, 0.06);
+            --glass-card: rgba(255, 255, 255, 0.02);
+            --text-white: #f8fafc;
+            --text-zinc: #94a3b8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 🔮 ORB DECORATIONS */
+        .orb-decor {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(140px);
+            opacity: 0.4;
+            mix-blend-mode: screen;
+        }
+
+        .orb-1 {
+            width: 450px;
+            height: 450px;
+            top: 5			%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(234, 88, 12, 0.35) 0%, transparent 80%);
+            animation: pulse-slow 10s infinite ease-in-out alternate;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            top: 40%;
+            right: 5%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 80%);
+            animation: pulse-slow 14s infinite ease-in-out alternate-reverse;
+        }
+
+        @keyframes pulse-slow {
+            0% { transform: scale(1) translate(0px, 0px); }
+            100% { transform: scale(1.15) translate(30px, 20px); }
+        }
+
+        /* ── 1. NAVBAR ── */
+        /* ── PRIMARY HEADER STYLES ── */
+        .primary-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            background: rgba(3, 7, 18, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            padding: 0 5vw;
+            transition: all 0.3s;
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 850;
+            color: #fff;
+            letter-spacing: -0.01em;
+            line-height: 1;
+        }
+
+        .brand-sub {
+            font-size: 0.55rem;
+            font-weight: 700;
+            color: #ea580c;
+            letter-spacing: 0.15em;
+            margin-top: 0.15rem;
+            line-height: 1;
+        }
+
+        .brand-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .brand-nav-links a {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.15s;
+        }
+
+        .brand-nav-links a:hover {
+            color: #fff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn-supplier {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #ea580c;
+            color: #fff;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 750;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-supplier:hover {
+            opacity: 0.9;
+        }
+
+        .pulse-dot-orange {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse-orange-nav 1.5s infinite;
+        }
+
+        @keyframes pulse-orange-nav {
+            0%, 100% { opacity: 0.3; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .btn-buyer-solutions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #0dd3c5;
+            color: #fff;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 750;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 0 12px rgba(13,211,197,0.35);
+        }
+
+        .btn-buyer-solutions:hover {
+            background: #0bc2b5;
+            box-shadow: 0 0 18px rgba(13,211,197,0.6);
+            transform: scale(1.02);
+            color: #fff;
+        }
+
+        .pulse-dot-turquoise-html {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .pulse-dot-turquoise-html::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            background: #fff;
+            animation: pulse-ring-turquoise-html 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-ring-turquoise-html {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(3.2); opacity: 0; }
+        }
+
+        .btn-sales-partner {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 750;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        .btn-sales-partner:hover {
+            border-color: #3b82f6;
+            color: #fff;
+          	opacity: 0.9;
+        }
+
+        .dot-blue {
+            width: 6.5px;
+            height: 6.5px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        /* ── SUB NAV / SUB MENU STYLES ── */
+        .sub-nav {
+            position: sticky;
+            top: 72px;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            padding: 0 5vw;
+        }
+
+        .sub-nav-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sub-nav-title {
+            font-size: 0.85rem;
+            font-weight: 850;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pulse-dot-orange-small {
+            width: 6px;
+            height: 6px;
+            background: #ea580c;
+            border-radius: 50%;
+            animation: pulse-orange-nav 2s infinite;
+        }
+
+        .sub-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .sub-nav-links a {
+            color: #94a3b8;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .sub-nav-links a:hover {
+            color: #ea580c;
+        }
+
+        .sub-nav-cta {
+            background: #ea580c;
+            color: #fff !important;
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            font-weight: 750;
+            font-size: 0.7rem;
+            transition: opacity 0.2s;
+        }
+
+        .sub-nav-cta:hover {
+            opacity: 0.9;
+        }
+
+        /* Toggle Menu Handles */
+        .brand-menu-toggle, .sub-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .brand-menu-toggle span, .sub-menu-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: #fff;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* Responsive menu rules */
+        .mobile-brand-nav, .mobile-sub-nav {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            background: #090d16;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-direction: column;
+            gap: 1.25rem;
+            padding: 1.5rem 5vw;
+        }
+
+        .mobile-brand-nav {
+            top: 72px;
+            z-index: 99;
+        }
+
+        .mobile-sub-nav {
+            top: calc(72px + 52px);
+            z-index: 88;
+        }
+
+        .mobile-brand-nav a, .mobile-sub-nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── 2. HERO SECTION ── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10rem 5vw 6rem;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* Geometrics */
+        .geo-shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(234,88,12,0.1), transparent);
+            border: 1px solid rgba(234, 88, 12, 0.15);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .shape-1 {
+            width: 80px; height: 80px;
+            top: 20%; left: 8%;
+            transform: rotate(15deg);
+            animation: float 8s infinite ease-in-out alternate;
+        }
+
+        .shape-2 {
+            width: 110px; height: 110px;
+            bottom: 25%; right: 7%;
+            transform: rotate(-25deg);
+            animation: float 11s infinite ease-in-out alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(15deg); }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(234, 88, 12, 0.08);
+            border: 1px solid rgba(234, 88, 12, 0.2);
+            color: var(--orange-primary);
+            padding: 0.4rem 1rem;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: enterFadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero-pill span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--orange-primary);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: enterFadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero h1 span.gradient {
+            background: linear-gradient(to right, #ea580c, #f97316, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            color: var(--text-zinc);
+            max-width: 680px;
+            margin: 1.5rem auto 0;
+            font-weight: 400;
+            line-height: 1.8;
+            opacity: 0;
+            animation: enterFadeUp 0.8s 0.6s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            opacity: 0;
+            animation: enterFadeUp 0.8s 0.8s forwards;
+        }
+
+        .btn-main {
+            background: var(--orange-primary);
+            color: #fff;
+            padding: 1rem 2.25rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 30px rgba(234, 88, 12, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            background: #f97316;
+            box-shadow: 0 8px 35px rgba(234, 88, 12, 0.45);
+        }
+
+        .btn-alt {
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            background: rgba(255,255,255,0.01);
+            padding: 1rem 2.25rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-alt:hover {
+            border-color: rgba(234, 88, 12, 0.4);
+            background: var(--orange-glow);
+        }
+
+        /* Hero Image Container under twilight with stats */
+        .hero-media-wrap {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 5rem;
+            position: relative;
+            opacity: 0;
+            animation: enterScale 1s 1s forwards;
+        }
+
+        .hero-image-box {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            aspect-ratio: 21 / 9;
+            background: #01040a;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            height: 100%;
+            object-cover: center;
+            object-fit: cover;
+            opacity: 0.55;
+            transition: transform 1.5s;
+        }
+
+        .hero-image-box:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Floating Overlays */
+        .float-stat-box {
+            position: absolute;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            padding: 1.25rem;
+            border-radius: 1616px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .stat-box-1 {
+            top: 20px;
+            left: -30px;
+            animation: wiggle 6s infinite ease-in-out;
+        }
+
+        .stat-box-2 {
+            bottom: 40px;
+            right: -20px;
+            animation: wiggle 7s infinite ease-in-out alternate;
+        }
+
+        .float-stat-box .icon-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--orange-glow);
+            border: 1px solid rgba(234, 88, 12, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orange-primary);
+        }
+
+        .float-stat-box .details .num {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .float-stat-box .details .lbl {
+            font-size: 0.65rem;
+            color: var(--text-zinc);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.15rem;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes enterFadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes enterScale {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ── 3. SEKTÖR MARQUEE ── */
+        .marquee-section {
+            background: rgba(11, 15, 25, 0.4);
+            border-y: 1px solid var(--border-glass);
+            padding: 1.75rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-wrap {
+            display: inline-flex;
+            animation: autoScrollMarquee 26s linear infinite;
+        }
+
+        .marquee-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            padding: 0.5rem 1.25rem;
+            margin-right: 1.5rem;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #e2e8f0;
+        }
+
+        .marquee-badge span.ico {
+            font-size: 1rem;
+        }
+
+        @keyframes autoScrollMarquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* ── SECTION HEADER COMMON ── */
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 4.5rem;
+        }
+
+        .section-header span.category {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange-primary);
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-top: 0.5rem;
+            color: #fff;
+        }
+
+        .section-header .divider {
+            width: 50px;
+            height: 3px;
+            background: var(--orange-primary);
+            margin: 1.25rem auto;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-zinc);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* ── 4. HOW IT WORKS (6 STEPS) ── */
+        .how-section {
+            padding: 7.5rem 5vw;
+            position: relative;
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step-tile {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s;
+        }
+
+        .step-tile:hover {
+            transform: translateY(-5px);
+            border-color: rgba(234, 88, 12, 0.25);
+            background: rgba(234, 88, 12, 0.01);
+            box-shadow: 0 10px 30px rgba(234, 88, 12, 0.05);
+        }
+
+        .step-tile .step-bg-num {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 4.5rem;
+            font-weight: 950;
+            line-height: 1;
+            color: rgba(234, 88, 12, 0.04);
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .step-tile:hover .step-bg-num {
+            color: rgba(234, 88, 12, 0.08);
+        }
+
+        .step-tile .step-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--orange-glow);
+            border: 1px solid rgba(234, 88, 12, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--orange-primary);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-tile h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #fff;
+        }
+
+        .step-tile p {
+            font-size: 0.825rem;
+            color: var(--text-zinc);
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        /* ── 5. ADVANTAGES (8 ADVS) ── */
+        .adv-section {
+            padding: 7.5rem 5vw;
+            background: var(--bg-dark-gray);
+            border-y: 1px solid var(--border-glass);
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .adv-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .adv-card:hover {
+            background: rgba(234, 88, 12, 0.02);
+            border-color: rgba(234, 88, 12, 0.2);
+        }
+
+        .adv-card .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--orange-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orange-primary);
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .adv-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .adv-card p {
+            font-size: 0.78rem;
+            color: var(--text-zinc);
+            line-height: 1.6;
+        }
+
+        /* ── 6. SERVICES (8 SERVICE CARDS WITH PHOTO BG) ── */
+        .services-section {
+            padding: 7.5rem 5vw;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-tile {
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.75rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .service-tile .photo-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .service-tile:hover .photo-bg {
+            transform: scale(1.06);
+        }
+
+        .service-tile .overlay-grad {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(to top, rgba(3, 7, 18, 0.95) 10%, rgba(3, 7, 18, 0.4) 60%, transparent 100%);
+            transition: background 0.3s;
+        }
+
+        .service-tile:hover .overlay-grad {
+            background: linear-gradient(to top, rgba(3, 7, 18, 0.98) 15%, rgba(3, 7, 18, 0.25) 60%, transparent 100%);
+        }
+
+        .service-tile-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .service-tile-content h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.35rem;
+        }
+
+        .service-tile-content p {
+            font-size: 0.75rem;
+            color: var(--text-zinc);
+            line-height: 1.5;
+        }
+
+        /* ── 7. STATISTICS ── */
+        .stats-section {
+            background: linear-gradient(to right, rgba(234, 88, 12, 0.03), rgba(251, 146, 60, 0.01));
+            padding: 5.5rem 5vw;
+            border-y: 1px solid var(--border-glass);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.25rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .stat-card-simple {
+            text-align: center;
+        }
+
+        .stat-card-simple h3 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 900;
+            color: var(--orange-primary);
+            line-height: 1.1;
+        }
+
+        .stat-card-simple p {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-zinc);
+            margin-top: 0.5rem;
+        }
+
+        /* ── 8. OPERATION TIMELINE ── */
+        .timeline-section {
+            padding: 7.5rem 5vw;
+        }
+
+        .timeline-layout {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-layout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: var(--border-glass);
+        }
+
+        .timeline-block {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 3.5rem;
+        }
+
+        .timeline-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-bullet {
+            position: absolute;
+            left: 11px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 3px solid var(--orange-primary);
+            box-shadow: 0 0 10px rgba(234, 88, 12, 0.4);
+            z-index: 2;
+        }
+
+        .timeline-block .phase-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--orange-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .timeline-block h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 0.15rem;
+        }
+
+        .timeline-details {
+            margin-top: 1rem;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .timeline-details li {
+            list-style: none;
+            position: relative;
+            padding-left: 1.25rem;
+            font-size: 0.8rem;
+            color: var(--text-zinc);
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .timeline-details li:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--orange-primary);
+            font-weight: 700;
+        }
+
+        /* ── 9. TESTIMONIALS (YORUMLAR) ── */
+        .testimonials-section {
+            padding: 7.5rem 5vw;
+            background: var(--bg-dark-gray);
+            border-y: 1px solid var(--border-glass);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testi-tile {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-glass);
+            padding: 2.25rem;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .testi-tile .quotes {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(234, 88, 12, 0.05);
+            pointer-events: none;
+        }
+
+        .testi-tile .stars {
+            color: #fbbf24;
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .testi-tile p {
+            font-size: 0.85rem;
+            color: var(--text-zinc);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testi-author {
+            margin-top: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-t: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1.25rem;
+        }
+
+        .testi-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(234, 88, 12, 0.1);
+            border: 1px solid rgba(234, 88, 12, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orange-primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .testi-details h4 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .testi-details p {
+            font-size: 0.65rem;
+            color: var(--text-zinc);
+            font-style: normal;
+            margin-top: 0.05rem;
+        }
+
+        /* ── 10. SSS ACCORDION ── */
+        .faq-section {
+            padding: 7.5rem 5vw;
+        }
+
+        .faq-box {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.01);
+            transition: all 0.3s;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 1.25rem 1.75rem;
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 1.5rem;
+        }
+
+        .faq-trigger span.icon {
+            font-size: 1.2rem;
+            color: var(--orange-primary);
+            transition: transform 0.3s;
+            line-height: 1;
+        }
+
+        .faq-content {
+            height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-out;
+            padding: 0 1.75rem;
+        }
+
+        .faq-content p {
+            font-size: 0.8rem;
+            color: var(--text-zinc);
+            line-height: 1.6;
+            padding-bottom: 1.25rem;
+        }
+
+        .faq-item.active {
+            border-color: rgba(234, 88, 12, 0.2);
+            background: rgba(234, 88, 12, 0.005);
+        }
+
+        .faq-item.active .faq-trigger span.icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-content {
+            height: auto;
+            padding-top: 0.25rem;
+        }
+
+        /* ── 11. BAŞVURU FORMU (3 STEPS) ── */
+        .apply-section {
+            padding: 7.5rem 5vw;
+            background: linear-gradient(to top, rgba(3, 7, 18, 1), rgba(11, 15, 25, 0.3));
+        }
+
+        .form-container {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-dark-gray);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .form-steps-nav {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-steps-nav span.step-heading {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--orange-primary);
+        }
+
+        .form-indicators {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .step-dot {
+            width: 32px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            background: var(--orange-primary);
+        }
+
+        .form-body {
+            padding: 2.5rem;
+        }
+
+        .form-step-panel {
+            display: none;
+        }
+
+        .form-step-panel.active {
+            display: block;
+        }
+
+        .form-step-panel h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (min-width: 580px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .form-group label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-zinc);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            padding: 0.85rem 1.1rem;
+            border-radius: 10px;
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            outline: none;
+            transition: all 0.25s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: rgba(234, 88, 12, 0.5);
+            background: rgba(234, 88, 12, 0.03);
+        }
+
+        .form-group select option {
+            background: var(--bg-dark-gray);
+            color: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .form-checkbox-row input {
+            margin-top: 0.15rem;
+        }
+
+        .form-checkbox-row label {
+            font-size: 0.7rem;
+            color: var(--text-zinc);
+            line-height: 1.5;
+        }
+
+        .form-actions-bar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.25rem;
+        }
+
+        .btn-prev {
+            width: 45%;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            color: var(--text-white);
+            padding: 0.85rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-prev:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-next, .btn-submit-form {
+            width: 100%;
+            background: var(--orange-primary);
+            border: none;
+            color: #fff;
+            padding: 0.85rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-next:hover, .btn-submit-form:hover {
+            background: #f97316;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+        }
+
+        .success-panel {
+            display: none;
+            text-align: center;
+            padding: 3.5rem 2rem;
+        }
+
+        .success-panel .tick-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #10b981;
+            font-size: 2.25rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.75rem;
+            animation: popCheck 0.6s forwards;
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-panel h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-panel p {
+            font-size: 0.8rem;
+            color: var(--text-zinc);
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* ── 12. CTA & FOOTER ── */
+        .cta-box {
+            background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.05), transparent);
+            padding: 6.5rem 5vw;
+            border-top: 1px solid var(--border-glass);
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            font-size: 0.95rem;
+            color: var(--text-zinc);
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--bg-dark-gray);
+            border-top: 1px solid var(--border-glass);
+            padding: 3rem 5vw;
+            font-size: 0.72rem;
+            color: var(--text-zinc);
+        }
+
+        .footer-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-wrapper {
+                flex-direction: row;
+            }
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-zinc);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* ── RESPONSIVE RESPONSIVENESS ── */
+        @media (max-width: 860px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .stat-box-1, .stat-box-2 {
+                position: static;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            .hero-media-wrap {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BG Decorations -->
+    <div class="orb-decor orb-1"></div>
+    <div class="orb-decor orb-2"></div>
+
+    <!-- PRIMARY BRAND HEADER (Main Top Navigation Bar from Homepage) -->
+    <header class="primary-header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="/" class="brand-logo" aria-label="EXIMERA TRADE" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+                <!-- 3D Emblem matching the user's uploaded image exactly -->
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; transition: transform 0.3s ease;">
+                    <defs>
+                        <!-- Metallic Silver/Chrome Gradient -->
+                        <linearGradient id="html2-metallic-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="20%" stop-color="#e2e8f0" />
+                            <stop offset="50%" stop-color="#94a3b8" />
+                            <stop offset="80%" stop-color="#475569" />
+                            <stop offset="100%" stop-color="#1e293b" />
+                        </linearGradient>
+
+                        <!-- 3D Blue Shaded Gradient -->
+                        <linearGradient id="html2-electric-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#93c5fd" />
+                            <stop offset="30%" stop-color="#3b82f6" />
+                            <stop offset="70%" stop-color="#1d4ed8" />
+                            <stop offset="100%" stop-color="#1e3a8a" />
+                        </linearGradient>
+
+                        <!-- Globe Spherical Background Gradient -->
+                        <radialGradient id="html2-globe-sphere" cx="45%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25" />
+                            <stop offset="40%" stop-color="#1d4ed8" stop-opacity="0.1" />
+                            <stop offset="80%" stop-color="#0f172a" stop-opacity="0.95" />
+                            <stop offset="100%" stop-color="#020617" />
+                        </radialGradient>
+
+                        <!-- Light Glow Highlight -->
+                        <radialGradient id="html2-ring-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Outer Glow behind the emblem -->
+                    <circle cx="50" cy="50" r="48" fill="url(#html2-ring-glow)" opacity="0.6" />
+
+                    <!-- Globe Base Sphere -->
+                    <circle cx="50" cy="50" r="36" fill="url(#html2-globe-sphere)" stroke="url(#html2-metallic-silver)" stroke-width="1.5" />
+
+                    <!-- Globe Latitude and Longitude Grid Lines -->
+                    <path d="M14 50 A 36 36 0 0 0 86 50" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.5" />
+                    <path d="M14 50 C 25 35, 75 35, 86 50" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+                    <path d="M14 50 C 25 65, 75 65, 86 50" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+                    <path d="M50 14 A 36 36 0 0 0 50 86" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.5" />
+                    <path d="M50 14 C 38 25, 38 75, 50 86" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+                    <path d="M50 14 C 62 25, 62 75, 50 86" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+
+                    <!-- Silver Crescent wrapping around Globe -->
+                    <path d="M 18 76 C 4 46, 32 14, 68 18 C 80 19, 82 26, 74 27 C 48 29, 28 48, 34 68 C 37 74, 24 79, 18 76 Z" fill="url(#html2-metallic-silver)" />
+
+                    <!-- Stylized "E" on left (Silver) -->
+                    <path d="M 26 36 H 48 C 48 36, 48 41, 44 41 H 32 V 48 H 43 C 43 48, 43 53, 39 53 H 32 V 60 H 48 C 48 60, 48 65, 44 65 H 26 Z" fill="url(#html2-metallic-silver)" />
+
+                    <!-- Stylized "X" Blue Swoosh (from bottom-left to top-right) -->
+                    <path d="M 23 72 C 38 60, 64 38, 80 23 C 83 20, 86 21, 84 26 C 70 43, 44 67, 28 77 C 25 79, 21 75, 23 72 Z" fill="url(#html2-electric-blue)" />
+
+                    <!-- Secondary "X" Slash (Silver, intersecting underneath blue) -->
+                    <path d="M 54 38 L 64 28 C 66 26, 68 28, 66 31 L 45 64 C 43 67, 41 65, 43 61 Z" fill="url(#html2-metallic-silver)" />
+
+                    <!-- Dynamic Globe Orb/Pin on top right -->
+                    <circle cx="78" cy="22" r="3.5" fill="url(#html2-electric-blue)" />
+                </svg>
+                <div class="brand-text">
+                    <div class="brand-name">EXIMERA</div>
+                    <div class="brand-sub">TRADE</div>
+                </div>
+            </a>
+            <!-- Center Nav Links -->
+            <div class="brand-nav-links">
+                <a href="/">Ana Sayfa</a>
+                <a href="/#about">Hakkımızda</a>
+            </div>
+            <!-- Right Action Buttons -->
+            <div class="header-actions">
+                <a href="/anahtar-teslim-urun-tedarigi" class="btn-buyer-solutions">
+                    <span class="pulse-dot-turquoise-html"></span>
+                    Alıcı Çözümlerimiz
+                </a>
+                <a href="/tedarikcimiz-ol" class="btn-supplier">
+                    <span class="pulse-dot-orange"></span>
+                    Tedarikçimiz Ol
+                </a>
+                <a href="/satis-partnerimiz-ol" class="btn-sales-partner">
+                    <span class="dot-blue"></span>
+                    Satış Ortağımız Ol
+                </a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="brand-menu-toggle" onclick="toggleBrandMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Panel for Brand Header -->
+    <div class="mobile-brand-nav" id="mobileBrandNav">
+        <a href="/" onclick="toggleBrandMenu()">Ana Sayfa</a>
+        <a href="/#about" onclick="toggleBrandMenu()">Hakkımızda</a>
+        <a href="/anahtar-teslim-urun-tedarigi" onclick="toggleBrandMenu()" style="color: #0dd3c5;">Alıcı Çözümlerimiz</a>
+        <a href="/tedarikcimiz-ol" onclick="toggleBrandMenu()" style="color: #ea580c;">Tedarikçimiz Ol</a>
+        <a href="/satis-partnerimiz-ol" onclick="toggleBrandMenu()" style="color: #3b82f6;">Satış Ortağımız Ol</a>
+    </div>
+
+    <!-- SUB-NAV / SUB-MENU NAVBAR (Page-specific sections) -->
+    <nav class="sub-nav" id="subNavbar">
+        <div class="sub-nav-container">
+            <span class="sub-nav-title">
+                <span class="pulse-dot-orange-small"></span> 
+                Tedarikçi Programı
+            </span>
+            <div class="sub-nav-links">
+                <a href="#how">Nasıl Çalışır</a>
+                <a href="#advantages">Avantajlar</a>
+                <a href="#services">Hizmetler</a>
+                <a href="#faq">FAQ</a>
+                <a href="#apply" class="sub-nav-cta">Hemen Başvur</a>
+            </div>
+            <!-- Mobile Toggle for Sub navbar -->
+            <button class="sub-menu-toggle" onclick="toggleSubMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Panel for Sub navbar -->
+    <div class="mobile-sub-nav" id="mobileSubNav">
+        <a href="#how" onclick="toggleSubMenu()">Nasıl Çalışır</a>
+        <a href="#advantages" onclick="toggleSubMenu()">Avantajlar</a>
+        <a href="#services" onclick="toggleSubMenu()">Hizmetlerimiz</a>
+        <a href="#faq" onclick="toggleSubMenu()">FAQ</a>
+        <a href="#apply" class="sub-nav-cta" onclick="toggleSubMenu()" style="display: block; text-align: center;">Hemen Başvur</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="geo-shape shape-1"></div>
+        <div class="geo-shape shape-2"></div>
+
+        <div class="hero-pill">
+            <span></span> Global Tedarikçi Programı
+        </div>
+        <h1>Üretimini Yap, <br><span class="gradient">Satışını Bize Bırak</span></h1>
+        <p class="hero-desc">
+            Sadece üretmeye odaklanın; yurtdışı sipariş alımı, finansal tahsilat garantisi, gümrükleme ve marine lojistik süreçlerinin tamamını sizin adınıza çözelim.
+        </p>
+        <div class="hero-actions">
+            <a href="#apply" class="btn-main">Hemen Başvur →</a>
+            <a href="#how" class="btn-alt">Süreci Öğren</a>
+        </div>
+
+        <div class="hero-media-wrap">
+            <div class="hero-image-box">
+                <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80" alt="Liman Kargo Operasyonları">
+            </div>
+            <!-- Floating Cards -->
+            <div class="float-stat-box stat-box-1">
+                <div class="icon-wrap">🤝</div>
+                <div class="details">
+                    <div class="num">500+</div>
+                    <div class="lbl">Tedarikçi Ortak</div>
+                </div>
+            </div>
+            <div class="float-stat-box stat-box-2">
+                <div class="icon-wrap">🌐</div>
+                <div class="details">
+                    <div class="num">45+ Ülke</div>
+                    <div class="lbl">İhracat Ağı</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKTÖR MARQUEE -->
+    <section class="marquee-section">
+        <div class="marquee-wrap">
+            <div class="marquee-badge"><span class="ico">👔</span> Tekstil &amp; Hazır Giyim</div>
+            <div class="marquee-badge"><span class="ico">🏗️</span> Demir &amp; Çelik</div>
+            <div class="marquee-badge"><span class="ico">🌾</span> Gıda &amp; Tarım</div>
+            <div class="marquee-badge"><span class="ico">🚗</span> Otomotiv Parçaları</div>
+            <div class="marquee-badge"><span class="ico">⚙️</span> Makine Sanayi</div>
+            <div class="marquee-badge"><span class="ico">🧪</span> Kimya &amp; Plastik</div>
+            <div class="marquee-badge"><span class="ico">📦</span> Ambalaj Sanayi</div>
+            <div class="marquee-badge"><span class="ico">🪑</span> Mobilya</div>
+            <!-- cloned for infinite loop -->
+            <div class="marquee-badge"><span class="ico">👔</span> Tekstil &amp; Hazır Giyim</div>
+            <div class="marquee-badge"><span class="ico">🏗️</span> Demir &amp; Çelik</div>
+            <div class="marquee-badge"><span class="ico">🌾</span> Gıda &amp; Tarım</div>
+            <div class="marquee-badge"><span class="ico">🚗</span> Otomotiv Parçaları</div>
+            <div class="marquee-badge"><span class="ico">⚙️</span> Makine Sanayi</div>
+            <div class="marquee-badge"><span class="ico">🧪</span> Kimya &amp; Plastik</div>
+            <div class="marquee-badge"><span class="ico">📦</span> Ambalaj Sanayi</div>
+            <div class="marquee-badge"><span class="ico">🪑</span> Mobilya</div>
+        </div>
+    </section>
+
+    <!-- NASIL ÇALIŞIR? -->
+    <section id="how" class="how-section">
+        <div class="section-header">
+            <span class="category">Basit Adımlar</span>
+            <h2>6 Adımda Tedarik Modeli</h2>
+            <div class="divider"></div>
+            <p>Küresel entegrasyonu hızlandıran kurumsal yapımızla üretim hattınız güvence altında ilerler.</p>
+        </div>
+        <div class="how-grid">
+            <div class="step-tile">
+                <div class="step-bg-num">01</div>
+                <div class="step-circle">01</div>
+                <h3>Form Değerlendirme</h3>
+                <p>Üretim parkurunuzu, kalite evraklarınızı barındıran kapsamlı başvuru formunu doldurun.</p>
+            </div>
+            <div class="step-tile">
+                <div class="step-bg-num">02</div>
+                <div class="step-circle">02</div>
+                <h3>Yerinde Denetim</h3>
+                <p>Uluslararası standart mühendislerimiz tesislerinizi ziyaret ederek proses doğrulaması yapar.</p>
+            </div>
+            <div class="step-tile">
+                <div class="step-bg-num">03</div>
+                <div class="step-circle">03</div>
+                <h3>Sözleşme</h3>
+                <p>Onaylı listeye kabulünüzün ardından sabit hak ediş limitli çerçeve sözleşme imzalanır.</p>
+            </div>
+            <div class="step-tile">
+                <div class="step-bg-num">04</div>
+                <div class="step-circle">04</div>
+                <h3>Sipariş Eşleşmesi</h3>
+                <p>Alıcı firmalarımızın RFQ talepleri makine hattı yetkinliklerinize göre panelinize aktarılır.</p>
+            </div>
+            <div class="step-tile">
+                <div class="step-bg-num">05</div>
+                <div class="step-circle">05</div>
+                <h3>Üretim &amp; QC</h3>
+                <p>Onaylı sipariş takvimine göre üretim yürütülür; sevkiyat öncesi nihai spekt raporu onaylanır.</p>
+            </div>
+            <div class="step-tile">
+                <div class="step-bg-num">06</div>
+                <div class="step-circle">06</div>
+                <h3>Lojistik &amp; Ödeme</h3>
+                <p>Gümrükleme ve kargo planlanır; teslimatı takiben bloke ödemeniz hesabınıza aktarılır.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVANTAJLAR -->
+    <section id="advantages" class="adv-section">
+        <div class="section-header">
+            <span class="category">Ayrıcalıklar</span>
+            <h2>Tedarikçi Avantajları</h2>
+            <div class="divider"></div>
+            <p>Riskleri ortadan kaldıran ve fabrikanıza istikrarlı büyüme getiren ticari avantajlar.</p>
+        </div>
+        <div class="adv-grid">
+            <div class="adv-card">
+                <div class="icon-box">🛡️</div>
+                <h4>Garantili Nakit Akışı</h4>
+                <p>Tahsilat riski almadan, sipariş onaylandığında dondurulmuş escrow fon yükümlülüğüyle çalışın.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">📊</div>
+                <h4>Kesintisiz Sipariş</h4>
+                <p>Avrupa pazarlarındaki organize gruplarının düzenli hacmiyle üretim kapasitenizi maksimize edin.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">💼</div>
+                <h4>Sıfır Operasyonel Risk</h4>
+                <p>Döviz kuru hareketleri, şikayetli iadeler ve kurumsal alıcı uyuşmazlıkları bizlerce sönümlenir.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">🌍</div>
+                <h4>Doğrudan İhracat Kapısı</h4>
+                <p>Satış veya yabancı dil ekibi istihdam etmeden en prestijli devlerle iş yapma imkanı.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">🔬</div>
+                <h4>Ücretsiz Standart Audit</h4>
+                <p>Tesis şartlarınızı Avrupa gümrük çevre (ESG) kriterlerine uyumlu hale getirecek teknik analiz.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">📦</div>
+                <h4>Lojistik Entegrasyon</h4>
+                <p>Paletlemeden gümrük antrepolarına, iç nakliyeden kargo konteynerlerine her adım bizim masamızdadır.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">📞</div>
+                <h4>Yerel Dil Desteği</h4>
+                <p>Avrupalı müşteriyle muhatap olmadan, tüm planlamayı kendi dilinizde uzman danışmanlarımızla yürütün.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon-box">⚡</div>
+                <h4>Hızlı Entegrasyon</h4>
+                <p>Onay raporunun ardından 14 iş günü içinde ilk ticari teklif talebine (RFQ) dahil olma fırsatı.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section id="services" class="services-section">
+        <div class="section-header">
+            <span class="category">Kapsamlı Portföy</span>
+            <h2>Uçtan Uca Hizmet Birimlerimiz</h2>
+            <div class="divider"></div>
+            <p>Arka plandaki tüm karmaşayı üstlenen 8 ana operasyonel iş birimi.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Satınalma &amp; RFQ</h3>
+                    <p>Uluslararası kurumsal kontratların sistemsel dağılımı.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Kalite Kontrol (QC)</h3>
+                    <p>Üretim esnasında laboratuvar ve fiziksel parametre kontrolü.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Bağımsız Gözetim</h3>
+                    <p>Sevkiyat öncesi numune sızdırmazlık ve sayım doğrulaması.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Cargo Sigortası</h3>
+                    <p>Tüm deniz ve kara transit kazalarından doğacak kayıpların koruması.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Denizyolu Lojistiği</h3>
+                    <p>FCL ve LCL konteyner kiralama ve optimum hat planlama.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Gümrük Müşavirliği</h3>
+                    <p>İthalat-ihracat beyanname tescili ve tarife uyumluluk.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>Forwarder Organizasyonu</h3>
+                    <p>Küresel hub noktalarında aktarma ve elleçleme operasyonları.</p>
+                </div>
+            </div>
+            <div class="service-tile">
+                <div class="photo-bg" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="overlay-grad"></div>
+                <div class="service-tile-content">
+                    <h3>İç Nakliye</h3>
+                    <p>Fabrikalarımızdan ana limanlara kesintisiz tır hareketliliği.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İSTATİSTİKLER -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card-simple">
+                <h3>500+</h3>
+                <p>Kayıtlı Tedarikçi</p>
+            </div>
+            <div class="stat-card-simple">
+                <h3>45+</h3>
+                <p>İhracat Ülkesi</p>
+            </div>
+            <div class="stat-card-simple">
+                <h3>10k+</h3>
+                <p>Konteyner Sevk</p>
+            </div>
+            <div class="stat-card-simple">
+                <h3>%98</h3>
+                <p>Memnuniyet</p>
+            </div>
+            <div class="stat-card-simple">
+                <h3>$250M+</h3>
+                <p>Ticari Hacim</p>
+            </div>
+            <div class="stat-card-simple">
+                <h3>10+ Yıl</h3>
+                <p>Sektör Deneyimi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SÜREÇ TIMELINE -->
+    <section class="timeline-section">
+        <div class="section-header">
+            <span class="category">Faz Detayları</span>
+            <h2>Operasyonel Süreç Akışı</h2>
+            <div class="divider"></div>
+            <p>Hizmet standartlarımızı koruyan adımların kronolojik özet haritası.</p>
+        </div>
+        <div class="timeline-layout">
+            <div class="timeline-block">
+                <div class="timeline-bullet"></div>
+                <span class="phase-label">Faz 01</span>
+                <h3>Onboarding &amp; Evrak Doğrulama</h3>
+                <div class="timeline-details">
+                    <li>Kayıt parametrelerinizin veri tabanına işlenmesi ve ön onay</li>
+                    <li>Sertifika ve ihracat vergi levhası standart kontrolü</li>
+                    <li>İlk teknik tesis ziyareti takviminin organize edilmesi</li>
+                </div>
+            </div>
+            <div class="timeline-block">
+                <div class="timeline-bullet"></div>
+                <span class="phase-label">Faz 02</span>
+                <h3>Eşleşme &amp; Tekliflendirme</h3>
+                <div class="timeline-details">
+                    <li>Müşteri talepleri doğrultusunda RFQ'lerin iletilmesi</li>
+                    <li>Maliyet planlaması, numune gönderimi ve prototip onayı</li>
+                    <li>Sipariş çerçeve sözleşmesinin tescili</li>
+                </div>
+            </div>
+            <div class="timeline-block">
+                <div class="timeline-bullet"></div>
+                <span class="phase-label">Faz 03</span>
+                <h3>Üretim &amp; Kalite Güvence</h3>
+                <div class="timeline-details">
+                    <li>Üretim başlangıç onayının verilmesi ve termin takibi</li>
+                    <li>Yerinde spekt ve tolerans (In-line) denetimleri</li>
+                    <li>Nihai sevk sızdırmazlık mühürü ve paketleme kontrolü</li>
+                </div>
+            </div>
+            <div class="timeline-block">
+                <div class="timeline-bullet"></div>
+                <span class="phase-label">Faz 04</span>
+                <h3>Yükleme, Lojistik &amp; Escrow Dağılımı</h3>
+                <div class="timeline-details">
+                    <li>Zamanında iç nakliye organizasyonu ile limana sevk</li>
+                    <li>Denizyolu sevkiyatı ve gümrük çıkış beyannamesi tescili</li>
+                    <li>Ödemenin escort güvencesiyle doğrudan bankanıza transferi</li>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- SSS -->
+    <section id="faq" class="faq-section">
+        <div class="section-header">
+            <span class="category">FAQ</span>
+            <h2>Sıkça Sorulan Sorular</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="faq-box">
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    Tedarikçi programına katılmak ücretli midir?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Hayır, başvuru, kapasite denetimi, onboarding ve doğrulanmış ortaklar listesine dahil olmak tamamen ücretsizdir.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    Hangi sektörlerdeki üreticileri kabul ediyorsunuz?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Tekstil, Metal, Demir-Çelik, Gıda, Makine, Otomotiv, Ambalaj, Plastik, Mobilya ve Kimya başta olmak üzere seri üretim tescili olan tüm fabrikalar başvurabilir.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    İşlem ödemesindeki güvence nedir?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Sipariş atandığında, akreditif temelli sipariş limiti bloke edilir. Üretim QC raporunun verilmesinin ardından ödeme doğrudan hesabınıza aktarılır.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    Lojistik ve gümrük çıkış maliyetleri kime aittir?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Fabrikanızdan limana olan nakliye, konteyner kiralama, gümrük beyannamesi, sigorta ve dağıtım giderlerinin tamamı şirketimiz bütçesinden karşılanır.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    Fabrika denetimlerinde neleri inceliyorsunuz?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Makine parkuru kapasiteleri, ISO/CE uyumluluk durumu, çevre ve atık yönetimi, çalışan iş güvenliği standartları yerinde incelenir.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    Tedarikçi ağından çıkmak istersek ne yapmalıyız?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Aktif, onaylanmış bir sipariş taahhüdünüz yoksa, 15 gün önceden yapacağınız yazılı bildirimle herhangi bir cezai şart olmaksızın ayrılabilirsiniz.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    KOBİ veya orta ölçekli atölyeler başvurabilir mi?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Evet, yasal vergi tesciline sahip, her seviyedeki nitelikli ve sürdürülebilir üretim hassasiyeti taşıyan atölyelerin de başvurularını destekliyoruz.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    İhracat beyannamesini kim düzenliyor?
+                    <span class="icon">➔</span>
+                </button>
+                <div class="faq-content">
+                    <p>Tüm gümrük rejim bildirimleri ve yasal menşe evrak süreçleri bizim uzman gümrük operasyon ekibimizce sizin adınıza tescil edilir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAŞVURU FORMU -->
+    <section id="apply" class="apply-section">
+        <div class="section-header">
+            <span class="category">Başvuru Merkezi</span>
+            <h2>Tedarikçi Kayıt Formu</h2>
+            <div class="divider"></div>
+            <p>Bilgilerinizi eksiksiz iletin; uzmanlarımız 48 saat içinde sizinle irtibat sağlayacaktır.</p>
+        </div>
+
+        <div class="form-container">
+            <!-- Steps Progress Header -->
+            <div class="form-steps-nav">
+                <span class="step-heading" id="stepHeading">ADIM 1 / 3: FİRMA BİLGİLERİ</span>
+                <div class="form-indicators">
+                    <div class="step-dot active" id="dot1"></div>
+                    <div class="step-dot" id="dot2"></div>
+                    <div class="step-dot" id="dot3"></div>
+                </div>
+            </div>
+
+            <!-- Form Body with Step contents -->
+            <div class="form-body">
+                <form id="supplierForm" onsubmit="handleFormSubmit(event)">
+                    <!-- Step 1 PANEL -->
+                    <div class="form-step-panel active" id="stepPanel1">
+                        <h3>Firma Kurumsal Bilgileri</h3>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label>Resmi Ticari Unvan *</label>
+                            <input type="text" id="unvan" placeholder="Örn: Karataş Tekstil Sanayi Ltd. Şti." required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>İşletme Sınıfı *</label>
+                                <select id="businessType" required>
+                                    <option value="">Seçiniz...</option>
+                                    <option value="factory">Doğrudan Üretici Fabrika</option>
+                                    <option value="brand">Marka Sahibi</option>
+                                    <option value="raw">Hammadde distribütörü</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Vergi Numarası</label>
+                                <input type="text" id="vergino" placeholder="Yasal vergi no giriniz">
+                            </div>
+                        </div>
+                        <div class="form-actions-bar" style="justify-content: flex-end;">
+                            <button type="button" class="btn-next" onclick="goToStep(2)" style="width: auto; padding: 0.85rem 2.5rem;">Sonraki Adım →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 PANEL -->
+                    <div class="form-step-panel" id="stepPanel2">
+                        <h3>Yetkili Temsilci Bilgileri</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ad Soyad *</label>
+                                <input type="text" id="adsoyad" placeholder="İrtibat yetkilisi adı">
+                            </div>
+                            <div class="form-group">
+                                <label>Pozisyon / Unvan</label>
+                                <input type="text" id="gorev" placeholder="Örn: Satış Müdürü">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>E-posta Adresi *</label>
+                                <input type="email" id="eposta" placeholder="ornek@sirket.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon Numarası *</label>
+                                <input type="tel" id="telefon" placeholder="+90 5XX XXX XX XX">
+                            </div>
+                        </div>
+                        <div class="form-actions-bar">
+                            <button type="button" class="btn-prev" onclick="goToStep(1)">Geri Dön</button>
+                            <button type="button" class="btn-next" onclick="goToStep(3)">Sonraki Adım →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 PANEL -->
+                    <div class="form-step-panel" id="stepPanel3">
+                        <h3>Kapasite &amp; Ürün Detayları</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ana Sektör Grubu *</label>
+                                <select id="sector" required>
+                                    <option value="">Seçiniz...</option>
+                                    <option>Tekstil &amp; Hazır Giyim</option>
+                                    <option>Demir &amp; Çelik &amp; Metal</option>
+                                    <option>Gıda &amp; Tarım</option>
+                                    <option>Otomotiv &amp; Yedek Parça</option>
+                                    <option>Makine &amp; Ambalaj</option>
+                                    <option>Diğer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Kalite Sertifikaları</label>
+                                <input type="text" id="certifs" placeholder="Örn: ISO 9001, CE, BSCI">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label>Üretim Kapasitesi &amp; Makine Parkuru İzahı</label>
+                            <textarea id="makinepark" placeholder="Aylık üretim termin limitleri, makineleriniz ve ihracat gücünüze dair kısa özet..."></textarea>
+                        </div>
+                        <div class="form-checkbox-row">
+                            <input type="checkbox" id="kvkk" required>
+                            <label for="kvkk">GlobalChain ticari veri işleme ve gizlilik sözleşmesi (KVKK) çerçeve politikalarını kabul ediyorum. *</label>
+                        </div>
+                        <div class="form-actions-bar">
+                            <button type="button" class="btn-prev" onclick="goToStep(2)">Geri Dön</button>
+                            <button type="submit" class="btn-submit-form">Başvuruyu Tamamla ✓</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Success Box -->
+                <div class="success-panel" id="successPanel">
+                    <div class="tick-box">✓</div>
+                    <h3>Başvurunuz Başarıyla İletildi!</h3>
+                    <p>Sertifikasyon ekiplerimiz evraklarınızı arşivleyip 48 saat içinde yerel irtibat numaranızdan dönüş sağlayacaktır.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & FOOTER -->
+    <section class="cta-box">
+        <h2>Kapasitenizle Globalde Değer Kazanın</h2>
+        <p>Gereksiz ticaret zahmetlerinden kurtulun; üretim standartlarıyla küresel arenada söz sahibi olun.</p>
+        <a href="#apply" class="btn-main">Hemen Formu Doldur</a>
+    </section>
+
+    <footer>
+        <div class="footer-wrapper">
+            <!-- Brand Logo -->
+            <a href="/" class="brand-logo" aria-label="EXIMERA TRADE" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                <!-- 3D Emblem matching the user's uploaded image exactly -->
+                <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; transition: transform 0.3s ease;">
+                    <defs>
+                        <!-- Metallic Silver/Chrome Gradient -->
+                        <linearGradient id="html3-metallic-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="20%" stop-color="#e2e8f0" />
+                            <stop offset="50%" stop-color="#94a3b8" />
+                            <stop offset="80%" stop-color="#475569" />
+                            <stop offset="100%" stop-color="#1e293b" />
+                        </linearGradient>
+
+                        <!-- 3D Blue Shaded Gradient -->
+                        <linearGradient id="html3-electric-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#93c5fd" />
+                            <stop offset="30%" stop-color="#3b82f6" />
+                            <stop offset="70%" stop-color="#1d4ed8" />
+                            <stop offset="100%" stop-color="#1e3a8a" />
+                        </linearGradient>
+
+                        <!-- Globe Spherical Background Gradient -->
+                        <radialGradient id="html3-globe-sphere" cx="45%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25" />
+                            <stop offset="40%" stop-color="#1d4ed8" stop-opacity="0.1" />
+                            <stop offset="80%" stop-color="#0f172a" stop-opacity="0.95" />
+                            <stop offset="100%" stop-color="#020617" />
+                        </radialGradient>
+
+                        <!-- Light Glow Highlight -->
+                        <radialGradient id="html3-ring-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Outer Glow behind the emblem -->
+                    <circle cx="50" cy="50" r="48" fill="url(#html3-ring-glow)" opacity="0.6" />
+
+                    <!-- Globe Base Sphere -->
+                    <circle cx="50" cy="50" r="36" fill="url(#html3-globe-sphere)" stroke="url(#html3-metallic-silver)" stroke-width="1.5" />
+
+                    <!-- Globe Latitude and Longitude Grid Lines -->
+                    <path d="M14 50 A 36 36 0 0 0 86 50" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.5" />
+                    <path d="M14 50 C 25 35, 75 35, 86 50" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+                    <path d="M14 50 C 25 65, 75 65, 86 50" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+                    <path d="M50 14 A 36 36 0 0 0 50 86" stroke="#3b82f6" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.5" />
+                    <path d="M50 14 C 38 25, 38 75, 50 86" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+                    <path d="M50 14 C 62 25, 62 75, 50 86" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.4" />
+
+                    <!-- Silver Crescent wrapping around Globe -->
+                    <path d="M 18 76 C 4 46, 32 14, 68 18 C 80 19, 82 26, 74 27 C 48 29, 28 48, 34 68 C 37 74, 24 79, 18 76 Z" fill="url(#html3-metallic-silver)" />
+
+                    <!-- Stylized "E" on left (Silver) -->
+                    <path d="M 26 36 H 48 C 48 36, 48 41, 44 41 H 32 V 48 H 43 C 43 48, 43 53, 39 53 H 32 V 60 H 48 C 48 60, 48 65, 44 65 H 26 Z" fill="url(#html3-metallic-silver)" />
+
+                    <!-- Stylized "X" Blue Swoosh (from bottom-left to top-right) -->
+                    <path d="M 23 72 C 38 60, 64 38, 80 23 C 83 20, 86 21, 84 26 C 70 43, 44 67, 28 77 C 25 79, 21 75, 23 72 Z" fill="url(#html3-electric-blue)" />
+
+                    <!-- Secondary "X" Slash (Silver, intersecting underneath blue) -->
+                    <path d="M 54 38 L 64 28 C 66 26, 68 28, 66 31 L 45 64 C 43 67, 41 65, 43 61 Z" fill="url(#html3-metallic-silver)" />
+
+                    <!-- Dynamic Globe Orb/Pin on top right -->
+                    <circle cx="78" cy="22" r="3.5" fill="url(#html3-electric-blue)" />
+                </svg>
+                <div class="brand-text" style="display: flex; flex-direction: column; align-items: flex-start;">
+                    <div class="brand-name" style="font-size: 0.85rem; font-weight: 850; color: #fff; line-height: 1; letter-spacing: -0.01em;">EXIMERA</div>
+                    <div class="brand-sub" style="font-size: 0.48rem; color: #3b82f6; letter-spacing: 0.15em; line-height: 1; margin-top: 0.1rem; font-weight: 600;">TRADE</div>
+                </div>
+            </a>
+            <div>© 2026 EXIMERA TRADE. Tüm hakları saklıdır.</div>
+            <div class="footer-links">
+                <a href="#">Gizlilik</a>
+                <a href="#">KVKK</a>
+                <a href="#">Sözleşmeler</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── JAVASCRIPT CONTROLLERS ── -->
+    <script>
+        // Mobile responsive menu toggles
+        function toggleBrandMenu() {
+            const mobileBrandNav = document.getElementById('mobileBrandNav');
+            const mobileSubNav = document.getElementById('mobileSubNav');
+            mobileSubNav.style.display = 'none';
+            if (mobileBrandNav.style.display === 'flex') {
+                mobileBrandNav.style.display = 'none';
+            } else {
+                mobileBrandNav.style.display = 'flex';
+            }
+        }
+
+        function toggleSubMenu() {
+            const mobileBrandNav = document.getElementById('mobileBrandNav');
+            const mobileSubNav = document.getElementById('mobileSubNav');
+            mobileBrandNav.style.display = 'none';
+            if (mobileSubNav.style.display === 'flex') {
+                mobileSubNav.style.display = 'none';
+            } else {
+                mobileSubNav.style.display = 'flex';
+            }
+        }
+
+        // FAQ accordion
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const items = document.querySelectorAll('.faq-item');
+            
+            items.forEach(el => {
+                if (el !== item) el.classList.remove('active');
+            });
+            
+            item.classList.toggle('active');
+        }
+
+        // Multi-Step Form logic (3 Step)
+        let currentStep = 1;
+
+        function goToStep(step) {
+            // Validation check logic when transitioning forward
+            if (step > currentStep) {
+                if (currentStep === 1) {
+                    const unvan = document.getElementById('unvan').value.trim();
+                    const busType = document.getElementById('businessType').value;
+                    if (!unvan || !busType) {
+                        alert('Lütfen yıldızlı (*) resmi firma unvanını ve işletme sınıfını seçiniz.');
+                        return;
+                    }
+                }
+                if (currentStep === 2) {
+                    const name = document.getElementById('adsoyad').value.trim();
+                    const eposta = document.getElementById('eposta').value.trim();
+                    const tel = document.getElementById('telefon').value.trim();
+                    if (!name || !eposta || !tel) {
+                        alert('Lütfen irtibat ismi, e-posta ve telefon alanlarını doldurunuz.');
+                        return;
+                    }
+                }
+            }
+
+            // Hide all step panels
+            document.getElementById('stepPanel1').classList.remove('active');
+            document.getElementById('stepPanel2').classList.remove('active');
+            document.getElementById('stepPanel3').classList.remove('active');
+
+            // Show current target step panel
+            document.getElementById('stepPanel' + step).classList.add('active');
+
+            // Dots indicators updating
+            document.getElementById('dot1').classList.remove('active');
+            document.getElementById('dot2').classList.remove('active');
+            document.getElementById('dot3').classList.remove('active');
+
+            for (let i = 1; i <= step; i++) {
+                document.getElementById('dot' + i).classList.add('active');
+            }
+
+            // Update step text heading
+            const textHeadings = [
+                'ADIM 1 / 3: FİRMA BİLGİLERİ',
+                'ADIM 2 / 3: İLETİŞİM BİLGİLERİ',
+                'ADIM 3 / 3: KAPASİTE &amp; DETAYLAR'
+            ];
+            document.getElementById('stepHeading').innerHTML = textHeadings[step - 1];
+
+            currentStep = step;
+        }
+
+        // Handle success submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const kvkk = document.getElementById('kvkk').checked;
+            const sector = document.getElementById('sector').value;
+            if (!sector) {
+                alert('Lütfen ana sektör grubunuzu seçiniz.');
+                return;
+            }
+            if (!kvkk) {
+                alert('Başvurunuzun değerlendirilmesi için lütfen KVKK onay kutucuğunu işaretleyin.');
+                return;
+            }
+
+            // Hide the active panels
+            document.getElementById('stepPanel3').classList.remove('active');
+            document.getElementById('supplierForm').style.display = 'none';
+            document.querySelector('.form-steps-nav').style.display = 'none';
+
+            // Show success screen
+            document.getElementById('successPanel').style.display = 'block';
+        }
+
+        // ── DYNAMIC SUB NAV STICKY POSITIONING ──
+        (function() {
+            const header = document.querySelector('.primary-header');
+            const subNav = document.getElementById('subNavbar');
+            const mobileSubNav = document.getElementById('mobileSubNav');
+            
+            if (header && subNav) {
+                const updatePosition = () => {
+                    const headerHeight = header.offsetHeight;
+                    subNav.style.top = headerHeight + 'px';
+                    
+                    // Also adjust mobile sub navbar top so it drops down exactly below the SubNav
+                    if (mobileSubNav) {
+                        mobileSubNav.style.top = (headerHeight + subNav.offsetHeight) + 'px';
+                    }
+                };
+                
+                // Add event listeners for scroll, resize and load
+                window.addEventListener('scroll', updatePosition, { passive: true });
+                window.addEventListener('resize', updatePosition, { passive: true });
+                window.addEventListener('load', updatePosition, { passive: true });
+                
+                // Immediate and staggered updates to catch transitions and dynamic layout changes
+                updatePosition();
+                setTimeout(updatePosition, 100);
+                setTimeout(updatePosition, 500);
+                setTimeout(updatePosition, 1000);
+            }
+        })();
+    </script>
+</body>
+</html>

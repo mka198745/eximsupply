@@ -1,0 +1,10 @@
+import 'dotenv/config';
+import { backup } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+import { getStore } from '../src/server/database';
+const db=getStore();
+const target=process.argv[2] || path.join(path.dirname(db.filename),'backups',`eximera-${new Date().toISOString().replaceAll(':','-')}.sqlite`);
+mkdirSync(path.dirname(target),{recursive:true});
+await backup(db.db,target);
+console.log(`Tutarlı SQLite yedeği oluşturuldu: ${target}`);
